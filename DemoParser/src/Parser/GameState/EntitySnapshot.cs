@@ -36,12 +36,14 @@ namespace DemoParser.Parser.GameState {
 			Entity e = Entities[u.EntIndex] ?? throw new InvalidOperationException($"entity {u.EntIndex} should not be null by now");
 			e.InPvs = true;
 			ProcessDelta(u);
-			if (msg.UpdateBaseline) { // if update baseline then set the current baseline to the ent props, wacky
+
+			// see https://github.com/UncraftedName/UntitledParser/issues/11
+			/*if (msg.UpdateBaseline) { // if update baseline then set the current baseline to the ent props, wacky
 				_demoRef.State.EntBaseLines.UpdateBaseLine(
 					u.ServerClass!,
 					e.Props.Select((property, i) => (i, property)).Where(tuple => tuple.property != null)!,
 					e.Props.Length);
-			}
+			}*/
 		}
 
 
