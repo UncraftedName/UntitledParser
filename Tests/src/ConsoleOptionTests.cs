@@ -29,6 +29,7 @@ namespace Tests {
 		}
 
 		[TestCase(18037, 1/30.0, "10:01.233")]
+		[TestCase(199084, 1/30.0, "1:50:36.133")]
 		[Parallelizable(ParallelScope.All)]
 		public void FormatTime(int ticks, double tickrate, string expected) {
 			Assert.AreEqual(Utils.FormatTime(ticks * tickrate), expected);

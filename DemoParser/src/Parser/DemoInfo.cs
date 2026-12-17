@@ -37,7 +37,7 @@ namespace DemoParser.Parser {
 		public readonly int SendPropNumBitsToGetNumBits;
 		public readonly int NumNetFileFlagBits;
 		public readonly int MaxSndIndexBits;
-		public float TickInterval; // I set the tick interval here just in case but it should get set from SvcServerInfo
+		public double TickInterval; // I set the tick interval here just in case but it should get set from SvcServerInfo
 		public bool HasParsedTickInterval = false;
 		public int SpModelIndexBits;
 
@@ -94,7 +94,7 @@ namespace DemoParser.Parser {
 
 			// provide default values in case of unknown game
 			if (Game.IsPortal1() || Game.IsHL2() || (Game == UNKNOWN && h.DemoProtocol == 3)) {
-				TickInterval = 0.015f;
+				TickInterval = 0.015;
 				MaxSplitscreenPlayers = 1;
 				if (h.NetworkProtocol <= 15 && Game != HL2_OE)
 					demo.DemoParseResult |= DemoParseResult.EntParsingEnabled;
@@ -108,14 +108,14 @@ namespace DemoParser.Parser {
 				else
 					UserMessageTypes = UserMessage.Portal1SteamTable;
 			} else if (Game == PORTAL_2 || Game == PORTAL_REVOLUTION || (Game == UNKNOWN && h.DemoProtocol == 4)) {
-				TickInterval = 1f / 60;
+				TickInterval = 1 / 60.0;
 				MaxSplitscreenPlayers = 2;
 				if (Game == PORTAL_2)
 					demo.DemoParseResult |= DemoParseResult.EntParsingEnabled;
 				PacketTypes = DemoPacket.DemoProtocol4Table;
 				UserMessageTypes = UserMessage.Portal2Table;
 			} else if (Game.IsLeft4Dead()) {
-				TickInterval = 1f / 30;
+				TickInterval = 1 / 30.0;
 				MaxSplitscreenPlayers = 4;
 				demo.DemoParseResult |= DemoParseResult.EntParsingEnabled;
 				UserMessageTypes = Game switch {
