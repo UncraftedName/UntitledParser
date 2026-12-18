@@ -1,4 +1,4 @@
-name: Build and Test
+name: CI
 
 on:
   push:
@@ -9,6 +9,21 @@ on:
       - '**'
 
 jobs:
+  format:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    name: Check editorconfig formatting
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+      - name: Verify formatting
+        run: dotnet format --verify-no-changes
+      
   build:
     strategy:
       fail-fast: false
