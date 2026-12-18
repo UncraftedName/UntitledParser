@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages.Haptic {
 		public short S1, S2, S3;
 
 
-		public HapSetConstForce(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public HapSetConstForce(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

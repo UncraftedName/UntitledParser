@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public string Reason;
 
 
-		public NetDisconnect(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetDisconnect(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

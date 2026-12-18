@@ -1,12 +1,15 @@
 using System;
 using System.IO;
 using System.Linq;
+
 using ConsoleApp;
 using ConsoleApp.DemoArgProcessing.Options;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Utils;
+
 using NUnit.Framework;
 
 namespace Tests {

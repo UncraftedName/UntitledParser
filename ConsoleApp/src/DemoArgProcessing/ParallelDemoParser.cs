@@ -3,14 +3,16 @@ using System.Collections.Immutable;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
+
 using DemoParser.Parser;
+
 using static DemoParser.Parser.TimingAdjustment;
 
 namespace ConsoleApp.DemoArgProcessing {
 
 	public interface ICurrentParseInfo {
-		public string DisplayPath {get;}
-		public IProgressBar ProgressBar {get;}
+		public string DisplayPath { get; }
+		public IProgressBar ProgressBar { get; }
 	}
 
 
@@ -28,9 +30,9 @@ namespace ConsoleApp.DemoArgProcessing {
 		private class ParseInfo : ICurrentParseInfo {
 
 			public readonly ManualResetEventSlim ResetEvent;
-			public IProgressBar ProgressBar {get;}
+			public IProgressBar ProgressBar { get; }
 			public readonly FileInfo FileInfo;
-			public string DisplayPath {get;}
+			public string DisplayPath { get; }
 			public SourceDemo Demo;
 			public Exception? Exception;
 

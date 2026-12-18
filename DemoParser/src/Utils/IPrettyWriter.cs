@@ -9,8 +9,8 @@ namespace DemoParser.Utils {
 	// Allows writing in indented sections, so you can increase the indent and all future lines will start with spaces or whatever.
 	// Any new characters will get converted to the OS-specific version (only \n is replaced, \r is still written).
 	public interface IPrettyWriter : IDisposable {
-		int FutureIndent {get;set;}
-		int LastLineLength {get;}
+		int FutureIndent { get; set; }
+		int LastLineLength { get; }
 		void Append(string s);
 		void AppendLine(string s);
 		void AppendLine();
@@ -29,7 +29,7 @@ namespace DemoParser.Utils {
 			set => _futureIndent = Math.Max(value, 0);
 		}
 		private readonly StringBuilder _sb;
-		public int LastLineLength {get;private set;}
+		public int LastLineLength { get; private set; }
 		private bool _pendingNewLineIndent;
 		private readonly string _indentStr;
 
@@ -88,7 +88,7 @@ namespace DemoParser.Utils {
 
 		public void PadLastLine(int count, char c) => _sb.Append(c, count);
 
-		public void Dispose() {}
+		public void Dispose() { }
 
 		public string Contents => _sb.ToString(); // I want to keep the default ToString()
 	}
@@ -104,14 +104,14 @@ namespace DemoParser.Utils {
 			get => _futureIndent;
 			set => _futureIndent = Math.Max(value, 0);
 		}
-		public int LastLineLength {get;private set;}
+		public int LastLineLength { get; private set; }
 		private char[] _tmpBuf;
 		private bool _pendingNewLineIndent;
 		private readonly string _indentStr;
 
 
 		public PrettyStreamWriter(Stream stream, int bufferSize = 1024, bool leaveOpen = false, string indentStr = "\t")
-			: this(stream, Encoding.UTF8, bufferSize, leaveOpen, indentStr) {}
+			: this(stream, Encoding.UTF8, bufferSize, leaveOpen, indentStr) { }
 
 
 		public PrettyStreamWriter(
@@ -120,8 +120,7 @@ namespace DemoParser.Utils {
 			int bufferSize = 1024,
 			bool leaveOpen = false,
 			string indentStr = "\t")
-			: base(stream, encoding, bufferSize, leaveOpen)
-		{
+			: base(stream, encoding, bufferSize, leaveOpen) {
 			_indentStr = indentStr;
 			_tmpBuf = Array.Empty<char>();
 		}

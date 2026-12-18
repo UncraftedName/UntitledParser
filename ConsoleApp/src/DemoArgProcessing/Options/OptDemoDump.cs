@@ -1,16 +1,17 @@
 using System;
 using System.Collections.Immutable;
 using System.IO;
+
 using DemoParser.Utils;
 
 namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptDemoDump : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--demo-dump", "-D"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--demo-dump", "-D" }.ToImmutableArray();
 
 
-		public OptDemoDump() : base(DefaultAliases, "Create a text representation of all parsable data in demos") {}
+		public OptDemoDump() : base(DefaultAliases, "Create a text representation of all parsable data in demos") { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -31,6 +32,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

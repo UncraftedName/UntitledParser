@@ -11,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public string? SoundName;
 
 
-		public SvcPrefetch(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcPrefetch(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

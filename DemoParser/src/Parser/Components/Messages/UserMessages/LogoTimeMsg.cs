@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public float Time;
 
 
-		public LogoTimeMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public LogoTimeMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

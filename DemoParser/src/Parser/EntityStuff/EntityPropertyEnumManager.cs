@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Utils;
+
 using static DemoParser.Parser.EntityStuff.DisplayType;
 using static DemoParser.Parser.EntityStuff.PropEnums;
 using static DemoParser.Parser.EntityStuff.PropEnums.Collision_Group_t;
@@ -21,21 +23,23 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		private static readonly Dictionary<string, DisplayType> GlobalTableNames = new Dictionary<string, DisplayType> {
-			["m_chAreaBits"]       = AreaBits,
+			["m_chAreaBits"] = AreaBits,
 			["m_chAreaPortalBits"] = AreaBits
 		};
 
 		private static readonly Dictionary<string, DisplayType> GlobalPropNames = new Dictionary<string, DisplayType> {
+#pragma warning disable format
 			["moveparent"]    = Handle,
 			["m_clrRender"]   = Color,
 			["m_lifeState"]   = m_lifeState,
 			["m_nRenderFX"]   = m_nRenderFX,
 			["m_nRenderMode"] = m_nRenderMode
+#pragma warning restore format
 		};
 
 		private static readonly Dictionary<(string tableName, string propName), DisplayType> TableSpecificPropNames =
-			new Dictionary<(string, string), DisplayType>
-			{
+			new Dictionary<(string, string), DisplayType> {
+#pragma warning disable format
 				[("DT_PlayerState", "deadflag")]                  = Bool,
 				[("DT_Portal_Player", "m_pHeldObjectPortal")]     = Handle,
 				[("DT_TerrorPlayer", "m_positionEntity")]         = Handle,
@@ -79,6 +83,7 @@ namespace DemoParser.Parser.EntityStuff {
 				[("DT_BaseTrigger", "m_spawnflags")]              = DT_BaseTrigger__m_spawnflags,
 				[("DT_Sun", "m_clrOverlay")]                      = Color,
 				[("DT_PropPaintBomb", "m_nPaintPowerType")]       = DT_PropPaintBomb__m_nPaintPowerType
+#pragma warning restore format
 			};
 
 
@@ -92,6 +97,7 @@ namespace DemoParser.Parser.EntityStuff {
 		// I want all the flags to have some end and beginning, (such as parenthesis) in case they're used in arrays
 		internal static string CreateEnumPropStr(int val, DisplayType displayType) {
 			return displayType switch {
+#pragma warning disable format
 				DT_CollisionProperty__m_usSolidFlags      => $"({(SolidFlags_t)val})",
 				DT_CollisionProperty__m_nSurroundType     => ((SurroundingBoundsType_t)val).ToString(),
 				DT_CollisionProperty__m_nSolidType        => ((SolidType_t)val).ToString(),
@@ -131,6 +137,7 @@ namespace DemoParser.Parser.EntityStuff {
 				DT_BaseTrigger__m_spawnflags              => $"({(SF_BaseTrigger)val})",
 				DT_PropPaintBomb__m_nPaintPowerType       => ((PaintType)val).ToString(),
 				_ => throw EntPropToStringHelper.E
+#pragma warning disable format
 			};
 		}
 	}
@@ -139,6 +146,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 	public static class PropEnums {
 
+#pragma warning disable format
 		[Flags]
 		public enum SolidFlags_t {
 			None                        = 0,
@@ -154,6 +162,7 @@ namespace DemoParser.Parser.EntityStuff {
 			FSOLID_ROOT_PARENT_ALIGNED  = 0x0100, // Collisions are defined in root parent's local coordinate space
 			FSOLID_TRIGGER_TOUCH_DEBRIS = 0x0200, // This trigger will touch debris objects
 		}
+#pragma warning restore format
 
 
 		public enum SurroundingBoundsType_t { // Specifies how to compute the surrounding box
@@ -167,6 +176,7 @@ namespace DemoParser.Parser.EntityStuff {
 		}
 
 
+#pragma warning disable format
 		public enum SolidType_t { // Solid type basically describes how the bounding volume of the object is represented
 			SOLID_NONE     = 0,   // no solid model
 			SOLID_BSP      = 1,   // a BSP tree
@@ -177,6 +187,7 @@ namespace DemoParser.Parser.EntityStuff {
 			SOLID_VPHYSICS = 6,   // solid vphysics object, get vcollide from the model and collide with that
 			SOLID_LAST,
 		}
+#pragma warning restore format
 
 
 		public enum MoveType_t { // edict->movetype values
@@ -249,6 +260,7 @@ namespace DemoParser.Parser.EntityStuff {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum EntityEffects_t {
 			None                  = 0,
@@ -273,12 +285,13 @@ namespace DemoParser.Parser.EntityStuff {
 			EF_NOFLASHLIGHT               = 0x2000,
 			EF_NOCSM                      = 0x4000, // Indicates this entity does not render into the cascade shadow depthmap
 		}
+#pragma warning restore format
 
 
 		public enum LifeState_t {
-			LIFE_ALIVE       = 0,
-			LIFE_DYING       = 1,
-			LIFE_DEAD        = 2,
+			LIFE_ALIVE = 0,
+			LIFE_DYING = 1,
+			LIFE_DEAD = 2,
 			LIFE_RESPAWNABLE = 3,
 			LIFE_DISCARDBODY = 4
 		}
@@ -295,7 +308,7 @@ namespace DemoParser.Parser.EntityStuff {
 			COLLISION_GROUP_BREAKABLE_GLASS,
 			COLLISION_GROUP_VEHICLE,
 			COLLISION_GROUP_PLAYER_MOVEMENT, // For HL2, same as Collision_Group_Player, for
-			                                 // TF2, this filters out other players and CBaseObjects
+											 // TF2, this filters out other players and CBaseObjects
 			COLLISION_GROUP_NPC,             // Generic NPC group
 			COLLISION_GROUP_IN_VEHICLE,      // for any entity inside a vehicle
 			COLLISION_GROUP_WEAPON,          // for any weapons that need collision detection
@@ -314,6 +327,7 @@ namespace DemoParser.Parser.EntityStuff {
 			COLLISION_GROUP_PLACEMENT_SOLID, // Solid only to the placement tool's test trace
 			COLLISION_GROUP_PLAYER_HELD,     // Held objects that shouldn't collide with players
 			COLLISION_GROUP_WEIGHTED_CUBE,   // Cubes need a collision group that acts roughly like COLLISION_GROUP_NONE but doesn't collide with debris or interactive
+
 			// portal 2 only? ^^^
 
 			COLLISION_GROUP_DEBRIS_BLOCK_PROJECTILE, // Only collides with bullets
@@ -402,10 +416,10 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public enum MaterialModifyMode_t {
-			MATERIAL_MODIFY_MODE_NONE          = 0,
-			MATERIAL_MODIFY_MODE_SETVAR        = 1,
+			MATERIAL_MODIFY_MODE_NONE = 0,
+			MATERIAL_MODIFY_MODE_SETVAR = 1,
 			MATERIAL_MODIFY_MODE_ANIM_SEQUENCE = 2,
-			MATERIAL_MODIFY_MODE_FLOAT_LERP    = 3,
+			MATERIAL_MODIFY_MODE_FLOAT_LERP = 3,
 		}
 
 
@@ -416,6 +430,7 @@ namespace DemoParser.Parser.EntityStuff {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum RopeFlags_t {
 			None                   = 0,
@@ -437,8 +452,10 @@ namespace DemoParser.Parser.EntityStuff {
 			// new
 			ROPE_TONGUE_ATTACH     = 1 << 9  // Use the special rules unique to a tongue rope, without cutting open the class to inherit one function.
 		}
+#pragma warning restore format
 
 
+#pragma warning disable format
 		[Flags]
 		public enum RopeLockedPoints_t {
 			None                      = 0,
@@ -447,6 +464,7 @@ namespace DemoParser.Parser.EntityStuff {
 			ROPE_LOCK_START_DIRECTION = 0x4,
 			ROPE_LOCK_END_DIRECTION   = 0x8,
 		}
+#pragma warning restore format
 
 
 		public enum EnergyCoreState_t {
@@ -456,14 +474,17 @@ namespace DemoParser.Parser.EntityStuff {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum SF_EnergyCore {
 			None                       = 0,
 			SF_ENERGYCORE_NO_PARTICLES = 1,
 			SF_ENERGYCORE_START_ON     = 1 << 1
 		}
+#pragma warning restore format
 
 
+#pragma warning disable format
 		[Flags]
 		public enum BeamFlags_t {
 			None                = 0,
@@ -485,7 +506,7 @@ namespace DemoParser.Parser.EntityStuff {
 			FBEAM_HALOBEAM      = 0x08000, // When drawing a beam with a halo, don't ignore the segments and endwidth
 			FBEAM_REVERSED      = 0x10000,
 		}
-
+#pragma warning restore format
 
 		public enum BeamTypes_t {
 			BEAM_POINTS = 0,
@@ -497,6 +518,7 @@ namespace DemoParser.Parser.EntityStuff {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum HideHudFlags_t {
 			None                        = 0,
@@ -518,6 +540,7 @@ namespace DemoParser.Parser.EntityStuff {
 			HIDEHUD_RADAR               = 1 << 12, // Hides the radar in CS1.5
 			HIDEHUD_MINISCOREBOARD      = 1 << 13  // Hides the miniscoreboard in CS1.5
 		}
+#pragma warning restore format
 
 
 		public enum PlayerSounds_t {
@@ -561,7 +584,9 @@ namespace DemoParser.Parser.EntityStuff {
 			FL_DISSOLVING,            // We're dissolving!
 			FL_TRANSRAGDOLL,          // In the process of turning into a client side ragdoll.
 			FL_UNBLOCKABLE_BY_PLAYER, // pusher that can't be blocked by the player
+
 			// new demo protocol only
+
 			FL_ANIMDUCKING,
 			FL_AFFECTED_BY_PAINT,
 			FL_UNPAINTABLE,           // Unpaintable entities!
@@ -573,6 +598,7 @@ namespace DemoParser.Parser.EntityStuff {
 		public class PlayerMfFlagsOldDemoProtocol : AbstractFlagChecker<PlayerMfFlags_t> {
 			public override bool HasFlag(long val, PlayerMfFlags_t flag) {
 				return flag switch {
+#pragma warning disable format
 					FL_ONGROUND              => CheckBit(val, 00),
 					FL_DUCKING               => CheckBit(val, 01),
 					FL_WATERJUMP             => CheckBit(val, 02),
@@ -606,6 +632,7 @@ namespace DemoParser.Parser.EntityStuff {
 					FL_TRANSRAGDOLL          => CheckBit(val, 29),
 					FL_UNBLOCKABLE_BY_PLAYER => CheckBit(val, 30),
 					_ => false
+#pragma warning restore format
 				};
 			}
 		}
@@ -613,6 +640,7 @@ namespace DemoParser.Parser.EntityStuff {
 		public class PlayerMfFlagsNewDemoProtocol : AbstractFlagChecker<PlayerMfFlags_t> {
 			public override bool HasFlag(long val, PlayerMfFlags_t flag) {
 				return flag switch {
+#pragma warning disable format
 					FL_ONGROUND              => CheckBit(val, 00),
 					FL_DUCKING               => CheckBit(val, 01),
 					FL_ANIMDUCKING           => CheckBit(val, 02),
@@ -648,6 +676,7 @@ namespace DemoParser.Parser.EntityStuff {
 					FL_UNBLOCKABLE_BY_PLAYER => CheckBit(val, 31),
 					FL_FREEZING              => CheckBit(val, 32),
 					_ => false
+#pragma warning restore format
 				};
 			}
 		}
@@ -698,6 +727,7 @@ namespace DemoParser.Parser.EntityStuff {
 		public class PlayerMfFlagsPortal2 : AbstractFlagChecker<PlayerMfFlags_t> {
 			public override bool HasFlag(long val, PlayerMfFlags_t flag) {
 				return flag switch {
+#pragma warning disable format
 					FL_ONGROUND              => CheckBit(val, 00),
 					FL_DUCKING               => CheckBit(val, 01),
 					FL_WATERJUMP             => CheckBit(val, 02),
@@ -732,6 +762,7 @@ namespace DemoParser.Parser.EntityStuff {
 					FL_UNBLOCKABLE_BY_PLAYER => CheckBit(val, 30),
 					FL_UNPAINTABLE           => CheckBit(val, 31),
 					_ => false
+#pragma warning restore format
 				};
 			}
 		}
@@ -739,6 +770,7 @@ namespace DemoParser.Parser.EntityStuff {
 		#endregion
 
 
+#pragma warning disable format
 		[Flags]
 		public enum DamageType_t {
 			DMG_GENERIC               = 0, // generic damage was done
@@ -777,6 +809,7 @@ namespace DemoParser.Parser.EntityStuff {
 			DMG_DIRECT                = 1 << 28,
 			DMG_BUCKSHOT              = 1 << 29 // not quite a bullet. Little, rounder, different.
 		}
+#pragma warning restore format
 
 
 		public enum SlideshowCycleTypes {
@@ -787,22 +820,23 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public enum WeaponState_t {
-			WEAPON_NOT_CARRIED          = 0, // Weapon is on the ground
+			WEAPON_NOT_CARRIED = 0, // Weapon is on the ground
 			WEAPON_IS_CARRIED_BY_PLAYER = 1, // This client is carrying this weapon.
-			WEAPON_IS_ACTIVE            = 2, // This client is carrying this weapon and it's the currently held weapon
+			WEAPON_IS_ACTIVE = 2, // This client is carrying this weapon and it's the currently held weapon
 
-			WEAPON_IS_ONTARGET          = 0x40 // not sure if this belongs here
+			WEAPON_IS_ONTARGET = 0x40 // not sure if this belongs here
 		}
 
 
 		[Flags]
 		public enum SF_LightGlow {
-			None                     = 0,
+			None = 0,
 			SF_LIGHTGLOW_DIRECTIONAL = 1,
 			SF_MODULATE_BY_DIRECTION = 1 << 1
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum SF_BaseTrigger {
 			None                                    = 0,
@@ -821,25 +855,26 @@ namespace DemoParser.Parser.EntityStuff {
 			// new
 			SF_TRIGGER_PUSH_USE_MASS                = 0x1000  // Correctly account for an entity's mass (CTriggerPush::Touch used to assume 100Kg)
 		}
+#pragma warning restore format
 
 
 		[Flags]
 		public enum SF_FuncSmokeVolume {
-			None        = 0,
+			None = 0,
 			SF_EMISSIVE = 1
 		}
 
 
 		[Flags]
 		public enum SF_SteamJet {
-			None        = 0,
+			None = 0,
 			SF_EMISSIVE = 1
 		}
 
 
 		[Flags]
 		public enum SF_EnvLightrailEndpoint {
-			None                      = 0,
+			None = 0,
 			SF_ENDPOINT_START_SMALLFX = 1,
 			SF_ENDPOINT_START_LARGEFX = 2
 		}
@@ -854,11 +889,12 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public enum SteamJetType {
-			STEAM_NORMAL   = 0,
+			STEAM_NORMAL = 0,
 			STEAM_HEATWAVE = 1
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum TE_ExplosionFlags {
 			TE_EXPLFLAG_NONE            = 0x0,   // all flags clear makes default Half-Life explosion
@@ -870,19 +906,23 @@ namespace DemoParser.Parser.EntityStuff {
 			TE_EXPLFLAG_ROTATE          = 0x20,  // rotate the sprite randomly
 			TE_EXPLFLAG_NOFIREBALL      = 0x40,  // do not draw a fireball
 			TE_EXPLFLAG_NOFIREBALLSMOKE = 0x80,  // do not draw smoke with the fireball
+
 			// new
+
 			TE_EXPLFLAG_ICE             = 0x100, // do ice effects
 			TE_EXPLFLAG_SCALEPARTICLES  = 0x200
 		}
+#pragma warning restore format
 
 
 		public enum ShatterSurface_t {
 			// Note: This much match with the client entity
 			SHATTERSURFACE_GLASS = 0,
-			SHATTERSURFACE_TILE  = 1,
+			SHATTERSURFACE_TILE = 1,
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum DustFlags {
 			None                 = 0,
@@ -890,8 +930,10 @@ namespace DemoParser.Parser.EntityStuff {
 			DUSTFLAGS_SCALEMOTES = 1 << 1, // scale to keep the same size on screen
 			DUSTFLAGS_FROZEN     = 1 << 2, // just emit m_SpawnRate # of particles and freeze
 		}
+#pragma warning restore format
 
 
+#pragma warning disable format
 		[Flags]
 		public enum VguiScreenFlags {
 			None                              = 0,
@@ -901,6 +943,7 @@ namespace DemoParser.Parser.EntityStuff {
 			VGUI_SCREEN_TRANSPARENT           = 0x8,
 			VGUI_SCREEN_ONLY_USABLE_BY_OWNER  = 0x10,
 		}
+#pragma warning restore format
 
 
 		public enum EntityDissolveType {

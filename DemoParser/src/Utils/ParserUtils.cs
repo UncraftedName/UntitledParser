@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser;
 
 namespace DemoParser.Utils {
@@ -9,7 +10,7 @@ namespace DemoParser.Utils {
 
 		public static int HighestBitIndex(uint i) {
 			int j;
-			for (j = 31; j >= 0 && (i & (1 << j)) == 0; j--);
+			for (j = 31; j >= 0 && (i & (1 << j)) == 0; j--) ;
 			return j;
 		}
 
@@ -18,9 +19,8 @@ namespace DemoParser.Utils {
 		internal static Dictionary<T, int> CreateReverseLookupDict<T>(
 			this IEnumerable<T> lookup,
 			T? excludeKey = null)
-			where T : struct, Enum
-		{
-			var indexed = lookup.Select((@enum,  index) => (index, @enum));
+			where T : struct, Enum {
+			var indexed = lookup.Select((@enum, index) => (index, @enum));
 			if (excludeKey != null)
 				indexed = indexed.Where(t => !Equals(excludeKey, t.@enum));
 			return indexed.ToDictionary(t => t.@enum, t => t.index);

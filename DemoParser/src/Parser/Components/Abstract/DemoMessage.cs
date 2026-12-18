@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Messages;
 
 namespace DemoParser.Parser.Components.Abstract {
@@ -134,12 +135,12 @@ namespace DemoParser.Parser.Components.Abstract {
 			L4D1SteamMessageList.Concat(new[] { MessageType.SvcPaintmapData }).ToArray();
 
 		public static readonly IReadOnlyList<MessageType> SteamPipeMessageList =
-            OldProtocolMessageList.Concat(new[] { MessageType.SvcCmdKeyValues }).ToArray();
+			OldProtocolMessageList.Concat(new[] { MessageType.SvcCmdKeyValues }).ToArray();
 
-        #endregion
+		#endregion
 
 
-        public static MessageType ByteToSvcMessageType(byte b, DemoInfo demoInfo) {
+		public static MessageType ByteToSvcMessageType(byte b, DemoInfo demoInfo) {
 			var tab = demoInfo.MessageTypes;
 			if (tab == null)
 				return MessageType.Unknown;
@@ -161,6 +162,7 @@ namespace DemoParser.Parser.Components.Abstract {
 	public static class MessageFactory {
 
 		public static DemoMessage? CreateMessage(SourceDemo? dRef, MessageType messageType, byte val) {
+#pragma warning disable format
 			return messageType switch {
 				MessageType.NetNop               => new NetNop              (dRef, val),
 				MessageType.NetDisconnect        => new NetDisconnect       (dRef, val),
@@ -198,6 +200,7 @@ namespace DemoParser.Parser.Components.Abstract {
 				MessageType.SvcVoiceData         => new SvcVoiceData        (dRef, val),
 				_ => null
 			};
+#pragma warning restore format
 		}
 	}
 

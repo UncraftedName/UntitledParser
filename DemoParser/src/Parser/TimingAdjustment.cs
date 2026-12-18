@@ -4,16 +4,18 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+
+using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Utils;
+
 using static DemoParser.Parser.DemoInfo;
 using static DemoParser.Parser.EntityStuff.PropEnums.PlayerMfFlags_t;
-using static DemoParser.Parser.TimingAdjustment.AdjustmentType;
 using static DemoParser.Parser.SourceGame;
-using DemoParser.Parser.Components.Abstract;
+using static DemoParser.Parser.TimingAdjustment.AdjustmentType;
 
 namespace DemoParser.Parser {
 
@@ -25,7 +27,7 @@ namespace DemoParser.Parser {
 	[SuppressMessage("ReSharper", "CompareOfFloatsByEqualityOperator")]
 	public static class TimingAdjustment {
 
-		public static readonly ICollection<(SourceGame game, string mapName)> ExcludedMaps = new [] {
+		public static readonly ICollection<(SourceGame game, string mapName)> ExcludedMaps = new[] {
 			(PORTAL_1_5135, "gex03"),      // gamma energy last map
 			(PORTAL_1_5135, "rex_menu"),   // rexaura menu (why tf does this even have a demo???)
 			(PORTAL_1_1910503, "rex_menu"),
@@ -43,21 +45,21 @@ namespace DemoParser.Parser {
 					switch (mapName) {
 						case "portaltfv5":
 						case "stillalive_14_withending2":
-							return new[] {TfvEnd};
+							return new[] { TfvEnd };
 						case "start":        // portal pro
 						case "testchmb00":   // portal unity
 						case "rex_00":       // rexaura
-							return new[] {Portal1GenericWakeup};
+							return new[] { Portal1GenericWakeup };
 						case "boss":
-							return new[] {PortalProEnd};
+							return new[] { PortalProEnd };
 						case "escape03":
-							return new[] {PortalUnityEnd};
+							return new[] { PortalUnityEnd };
 						case "rex_19":
-							return new[] {RexauraEnd};
+							return new[] { RexauraEnd };
 						case "level_01":
-							return new[] {PortalPreludeBegin};
+							return new[] { PortalPreludeBegin };
 						case "level_08":
-							return new[] {PortalPreludeEnd};
+							return new[] { PortalPreludeEnd };
 					}
 					goto case PORTAL_1_3420;
 
@@ -65,25 +67,25 @@ namespace DemoParser.Parser {
 				case PORTAL_1_3420:
 					switch (mapName) {
 						case "testchmb_a_00":
-							return new[] {Portal1Begin};
+							return new[] { Portal1Begin };
 						case "escape_02":
 						case "escape_02_d_180": // pcborrr
-							return new[] {Portal1End};
+							return new[] { Portal1End };
 					}
 					break;
 
 				case PORTAL_2:
 					switch (mapName) {
 						case "sp_a1_intro1":
-							return new[] {Portal2Begin};
+							return new[] { Portal2Begin };
 						case "sp_a4_finale4":
-							return new[] {Portal2End};
+							return new[] { Portal2End };
 						case "mp_coop_start":
-							return new[] {Portal2CoopBegin, Portal2CoopMapEnd};
+							return new[] { Portal2CoopBegin, Portal2CoopMapEnd };
 						case "mp_coop_paint_longjump_intro":
-							return new[] {Portal2CoopMapStart, Portal2CoopEnd};
+							return new[] { Portal2CoopMapStart, Portal2CoopEnd };
 						case "mp_coop_paint_crazy_box":
-							return new[] {Portal2CoopMapStart, Portal2CoopEndCourse6};
+							return new[] { Portal2CoopMapStart, Portal2CoopEndCourse6 };
 						case "mp_coop_lobby_3":
 						case "mp_coop_doors": // course 1
 						case "mp_coop_race_2":
@@ -131,15 +133,15 @@ namespace DemoParser.Parser {
 						case "mp_coop_bridge_catch":
 						case "mp_coop_laser_tbeam":
 						case "mp_coop_paint_rat_maze":
-							return new[] {Portal2CoopMapStart, Portal2CoopMapEnd};
+							return new[] { Portal2CoopMapStart, Portal2CoopMapEnd };
 					}
 					break;
 				case PORTAL_REVOLUTION:
-					switch(mapName) {
+					switch (mapName) {
 						case "sp_a1_begin":
-							return new[] {PortalRevolutionBegin};
+							return new[] { PortalRevolutionBegin };
 						case "sp_a4_finale":
-							return new[] {PortalRevolutionEnd};
+							return new[] { PortalRevolutionEnd };
 					}
 					break;
 				case L4D1_1005:
@@ -174,9 +176,9 @@ namespace DemoParser.Parser {
 						case "c13m1_alpinecreek":
 						case "c14m1_junkyard":
 							if (sequenceIndicator == SequenceType.FirstDemo || sequenceIndicator == SequenceType.SingleDemo)
-								return new[] {L4DBegin};
+								return new[] { L4DBegin };
 							else
-								return new[] {L4DCampaignStart};
+								return new[] { L4DCampaignStart };
 						case "l4d_hospital05_rooftop":
 						case "l4d_smalltown05_houseboat":
 						case "l4d_airport05_runway":
@@ -198,13 +200,13 @@ namespace DemoParser.Parser {
 						case "c13m4_cutthroatcreek":
 						case "c14m2_lighthouse":
 							if (sequenceIndicator == SequenceType.LastDemo || sequenceIndicator == SequenceType.SingleDemo)
-								return new[] {L4DMapStart, L4DEnd};
+								return new[] { L4DMapStart, L4DEnd };
 							goto default;
 						default:
-							return new[] {L4DMapStart};
+							return new[] { L4DMapStart };
 					}
 			}
-			return new AdjustmentType[] {};
+			return new AdjustmentType[] { };
 		}
 
 

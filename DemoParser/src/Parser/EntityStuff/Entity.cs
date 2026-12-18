@@ -2,7 +2,7 @@ using DemoParser.Parser.Components.Messages;
 
 namespace DemoParser.Parser.EntityStuff {
 
-    public class Entity {
+	public class Entity {
 
 		public readonly ServerClass ServerClass;
 		public readonly uint Serial;
@@ -20,7 +20,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public Entity(ServerClass serverClass, EntityProperty?[] props, uint serial)
-			: this (serverClass, props, serial, true){}
+			: this(serverClass, props, serial, true) { }
 
 
 		public override string ToString() {

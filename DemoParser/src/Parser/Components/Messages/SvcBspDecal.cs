@@ -1,4 +1,5 @@
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
@@ -15,7 +16,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public bool LowPriority;
 
 
-		public SvcBspDecal(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcBspDecal(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

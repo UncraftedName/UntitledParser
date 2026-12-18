@@ -3,8 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
+
 using static DemoParser.Parser.EntityStuff.EntPropToStringHelper;
 
 namespace DemoParser.Parser.EntityStuff {
@@ -45,19 +47,18 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public SingleEntProp(FlattenedProp fProp, in T value, int offset, int bitLength)
-			: base(fProp, offset, bitLength)
-		{
+			: base(fProp, offset, bitLength) {
 			Value = value;
 		}
 
 
 		protected override string PropToString() {
 			return this switch {
-				SingleEntProp<int>     ip  => CreateIntPropStr(ip.Value, FProp.DisplayType, FProp.DemoInfo),
-				SingleEntProp<float>   fp  => CreateFloatPropStr(fp.Value, FProp.DisplayType),
+				SingleEntProp<int> ip => CreateIntPropStr(ip.Value, FProp.DisplayType, FProp.DemoInfo),
+				SingleEntProp<float> fp => CreateFloatPropStr(fp.Value, FProp.DisplayType),
 				SingleEntProp<Vector2> v2P => CreateVec2PropStr(v2P.Value, FProp.DisplayType),
 				SingleEntProp<Vector3> v3P => CreateVec3PropStr(v3P.Value, FProp.DisplayType),
-				SingleEntProp<string>  sp  => CreateStrPropStr(sp.Value, FProp.DisplayType),
+				SingleEntProp<string> sp => CreateStrPropStr(sp.Value, FProp.DisplayType),
 				_ => throw new Exception($"bad property type: {GetType()}")
 			};
 		}
@@ -66,7 +67,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 	// when an array property is updated, it doesn't just replace the old array, it's sort of a delta
 	public abstract class ArrEntProp : EntityProperty {
-		protected ArrEntProp(FlattenedProp fProp, int offset, int bitLength) : base(fProp, offset, bitLength) {}
+		protected ArrEntProp(FlattenedProp fProp, int offset, int bitLength) : base(fProp, offset, bitLength) { }
 		public abstract ArrEntProp CopyArrayProp();
 		public abstract void UpdateArrayProp(ArrEntProp other);
 	}
@@ -135,7 +136,7 @@ namespace DemoParser.Parser.EntityStuff {
 	// used to suppress some exceptions that might happen during prop parsing
 	public class UnparsedProperty : EntityProperty {
 
-		internal UnparsedProperty(FlattenedProp fProp) : base(fProp, -1, -1) {}
+		internal UnparsedProperty(FlattenedProp fProp) : base(fProp, -1, -1) { }
 
 
 		protected override string PropToString() {

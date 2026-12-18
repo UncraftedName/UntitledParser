@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Numerics;
+
 using DemoParser.Parser;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Parser.GameState;
+
 using static DemoParser.Parser.EntityStuff.SendPropEnums;
 using static DemoParser.Utils.BitStreams.PropDecodeConsts;
 
@@ -67,6 +69,7 @@ namespace DemoParser.Utils.BitStreams {
 				SetFloatParseType(propInfo);
 
 			return propInfo.FloatParseType switch {
+#pragma warning disable format
 				FloatParseType.Standard        => ReadStandardFloat(propInfo),
 				FloatParseType.Coord           => ReadBitCoord(),
 				FloatParseType.BitCoordMp      => ReadBitCoordMp(propInfo),
@@ -78,6 +81,7 @@ namespace DemoParser.Utils.BitStreams {
 				FloatParseType.BitCellChordLp  => ReadBitCellCoord(propInfo),
 				FloatParseType.BitCellChordInt => ReadBitCellCoord(propInfo),
 				_ => throw new ArgumentOutOfRangeException(nameof(propInfo.FloatParseType))
+#pragma warning restore format
 			};
 		}
 
@@ -125,8 +129,7 @@ namespace DemoParser.Utils.BitStreams {
 				pType == FloatParseType.BitCoordMp ||
 				pType == FloatParseType.BitCoordMpLp ||
 				pType == FloatParseType.BitCoordMpInt ||
-				pType == FloatParseType.NoScale)
-			{
+				pType == FloatParseType.NoScale) {
 				Debug.Assert(!checker.HasFlag(flags, PropFlag.Normal));
 			}
 #endif
@@ -316,7 +319,7 @@ namespace DemoParser.Utils.BitStreams {
 
 
 		public void ReadVectorCoord(out Vector3 vec3) {
-			var exists = new {x = ReadBool(), y = ReadBool(), z = ReadBool()};
+			var exists = new { x = ReadBool(), y = ReadBool(), z = ReadBool() };
 			vec3.X = exists.x ? ReadBitCoord() : 0;
 			vec3.Y = exists.y ? ReadBitCoord() : 0;
 			vec3.Z = exists.z ? ReadBitCoord() : 0;
@@ -328,8 +331,7 @@ namespace DemoParser.Utils.BitStreams {
 
 		public List<(int propIndex, EntityProperty prop)> ReadEntProps(
 			IReadOnlyList<FlattenedProp> fProps,
-			SourceDemo? demoRef)
-		{
+			SourceDemo? demoRef) {
 			var props = new List<(int propIndex, EntityProperty prop)>();
 
 			int i = -1;
@@ -385,12 +387,13 @@ namespace DemoParser.Utils.BitStreams {
 						SendPropType.String => new ArrEntProp<string>(fProp, DecodeStringArr(fProp), offset, AbsoluteBitIndex - offset),
 						_ => throw new ArgumentException(exceptionMsg, nameof(fProp.PropInfo.SendPropType))
 					};
-				}
+			}
 			throw new ArgumentException(exceptionMsg, nameof(fProp.PropInfo.SendPropType));
 		}
 	}
 
 
+#pragma warning disable format
 	// these might be different depending on the game, i sure hope fucking not
 	// found in src_main\public\coordsize.h
 	internal static class PropDecodeConsts {
@@ -408,6 +411,7 @@ namespace DemoParser.Utils.BitStreams {
 		public const int   DtMaxStringBits   = 9; // read this many bits to get the length of a string prop
 		public const int   MaxVarInt32Bytes  = 5;
 	}
+#pragma warning restore format
 
 
 	internal enum FloatParseType {

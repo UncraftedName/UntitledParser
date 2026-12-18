@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
@@ -11,10 +12,10 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptPauses : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--pauses", "-p"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--pauses", "-p" }.ToImmutableArray();
 
 
-		public OptPauses() : base(DefaultAliases, "Find pauses") {}
+		public OptPauses() : base(DefaultAliases, "Find pauses") { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -53,6 +54,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

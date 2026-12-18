@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public float Seconds;
 
 
-		public TransitionFade(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public TransitionFade(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

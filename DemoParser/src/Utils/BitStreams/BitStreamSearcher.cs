@@ -2,15 +2,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Abstract;
 
 namespace DemoParser.Utils.BitStreams {
 
-    // This file will have all of the brute force searching utilities,
-    // these should never be used when parsing the demo, only for finding new patters and offsets.
-    // Be sure to create a substream if you don't want the offset of the reader to be affected.
-    public partial struct BitStreamReader {
+	// This file will have all of the brute force searching utilities,
+	// these should never be used when parsing the demo, only for finding new patters and offsets.
+	// Be sure to create a substream if you don't want the offset of the reader to be affected.
+	public partial struct BitStreamReader {
 
 
 		public int FindUInt(uint val) => FindUInt(val, ParserUtils.HighestBitIndex(val) + 1);
@@ -78,13 +79,12 @@ namespace DemoParser.Utils.BitStreams {
 				T inst = (T)Activator.CreateInstance(typeof(T), demoRef)!;
 				try {
 					inst.ParseStream(this);
-				}
-				catch (Exception) {} // the whole point is to push past exceptions for a brute force search
+				} catch (Exception) { } // the whole point is to push past exceptions for a brute force search
 				if (property.Invoke(inst))
 					return (CurrentBitIndex, inst);
 				AbsoluteBitIndex++;
 			}
 			return (-1, null);
 		}
-    }
+	}
 }

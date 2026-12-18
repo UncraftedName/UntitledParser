@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
 
@@ -10,7 +12,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 	// I can use Regex as the template since it has a simple ToString() implementation
 	public class OptRegexSearch : DemoOption<Regex> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--regex", "-R"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--regex", "-R" }.ToImmutableArray();
 
 
 		private static Regex RegexValidator(string s) {
@@ -28,7 +30,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"Find commands that match the given regex (case insensitive), the default pattern will match every command. Does not match against key codes.",
 			"pattern",
 			 RegexValidator,
-			new Regex(".*")) {}
+			new Regex(".*")) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, Regex r, bool isDefault) {
@@ -52,6 +54,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, Regex arg, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, Regex arg, bool isDefault) { }
 	}
 }

@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -10,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public string Str;
 
 
-		public SvcPrint(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcPrint(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

@@ -11,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public string[] Messages;
 
 
-		public TextMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public TextMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

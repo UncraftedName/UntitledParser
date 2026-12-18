@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.EntityStuff;
 
@@ -35,8 +36,7 @@ namespace DemoParser.Parser.GameState {
 		public void UpdateBaseLine(
 			ServerClass serverClass,
 			IEnumerable<(int propIndex, EntityProperty prop)> props,
-			int entPropCount)
-		{
+			int entPropCount) {
 			int i = serverClass.DataTableId;
 			if (Baselines[i]! == default) { // just init that class slot, i'll write the properties next anyway
 				Baselines[i].serverClass = serverClass;

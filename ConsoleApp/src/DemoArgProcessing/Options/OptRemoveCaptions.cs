@@ -2,6 +2,7 @@ using System;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Messages;
@@ -14,9 +15,9 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptRemoveCaptions : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--remove-captions", "-c"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--remove-captions", "-c" }.ToImmutableArray();
 
-		public OptRemoveCaptions() : base(DefaultAliases, "Create a new demo without captions") {}
+		public OptRemoveCaptions() : base(DefaultAliases, "Create a new demo without captions") { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -85,6 +86,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

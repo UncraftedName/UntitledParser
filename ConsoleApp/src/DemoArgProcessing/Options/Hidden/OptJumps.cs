@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Text.RegularExpressions;
+
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
 
@@ -8,13 +9,13 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptJumps : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--jumps"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--jumps" }.ToImmutableArray();
 
 
 		public OptJumps() : base(
 			DefaultAliases,
 			$"Search for jump commands, equivalent to '{OptRegexSearch.DefaultAliases[0]} [-+]jump'",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -39,6 +40,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -12,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public RumbleFlags RumbleFlags;
 
 
-		public Rumble(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Rumble(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -77,6 +78,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum RumbleFlags : byte {
 		None            = 0,
@@ -88,4 +90,5 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		RandomAmplitude = 1 << 5, // Amplitude scale will be randomly chosen. Between 10% and 100%
 		InitialScale    = 1 << 6  // Data is the initial scale to start this effect ( * 100 )
 	}
+#pragma warning restore format
 }

@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public byte[] Arr; // todo
 
 
-		public SvcCmdKeyValues(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcCmdKeyValues(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

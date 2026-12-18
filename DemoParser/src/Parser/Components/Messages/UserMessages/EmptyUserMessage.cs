@@ -7,8 +7,8 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 
 		public override bool MayContainData => false;
 
-		public EmptyUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public EmptyUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
-		protected override void Parse(ref BitStreamReader bsr) {}
+		protected override void Parse(ref BitStreamReader bsr) { }
 	}
 }

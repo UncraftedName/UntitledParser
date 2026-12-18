@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+
 using DemoParser.Parser;
+
 using NUnit.Framework;
 
 namespace Tests {
@@ -10,7 +12,7 @@ namespace Tests {
 	// To test demo structure and things of the like, inherit from this class and use GetDemo().
 	public abstract class DemoParseTests {
 
-		public static IReadOnlyList<TestCaseData> DemoList = new [] {
+		public static IReadOnlyList<TestCaseData> DemoList = new[] {
 			new TestCaseData("hl2 oe.dem").SetName("Half life 2 Old Engine"),
 
 			new TestCaseData("portal 1 leak.dem").SetName("Portal 1 (Leak)"),

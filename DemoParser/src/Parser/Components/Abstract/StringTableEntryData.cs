@@ -12,13 +12,14 @@ namespace DemoParser.Parser.Components.Abstract {
 		internal virtual bool ContentsKnown => true;
 		internal virtual bool InlineToString => false;
 
-		protected StringTableEntryData(SourceDemo? demoRef, int? decompressedIndex) : base(demoRef, decompressedIndex) {}
+		protected StringTableEntryData(SourceDemo? demoRef, int? decompressedIndex) : base(demoRef, decompressedIndex) { }
 	}
 
 
 	public static class StringTableEntryDataFactory {
 		// entry data may come from a compressed stream, so provide an index into the decompressed lookup table
 		public static StringTableEntryData CreateEntryData(SourceDemo? dRef, int? decompressedIndex, string tableName, string entryName) {
+#pragma warning disable format
 			return tableName switch {
 				TableNames.UserInfo          => new PlayerInfo      (dRef, decompressedIndex),
 				TableNames.ServerQueryInfo   => new QueryPort       (dRef, decompressedIndex),
@@ -32,6 +33,7 @@ namespace DemoParser.Parser.Components.Abstract {
 				TableNames.DecalPreCache     => new PrecacheData    (dRef, decompressedIndex),
 				_                 => new UnknownStringTableEntryData(dRef, decompressedIndex)
 			};
+#pragma warning restore format
 		}
 	}
 }

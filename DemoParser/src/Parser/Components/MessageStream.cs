@@ -2,10 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
+
 using static DemoParser.Parser.Components.Abstract.MessageType;
 
 namespace DemoParser.Parser.Components {
@@ -23,7 +25,7 @@ namespace DemoParser.Parser.Components {
 		public static implicit operator List<DemoMessage>(MessageStream m) => m.Messages;
 
 
-		public MessageStream(SourceDemo? demoRef) : base(demoRef) {}
+		public MessageStream(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		// this starts on the int before the messages which says the size of the message stream in bytes

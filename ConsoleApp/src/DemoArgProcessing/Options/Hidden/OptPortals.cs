@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Utils;
@@ -10,13 +11,13 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptPortals : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--portals-fired"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--portals-fired" }.ToImmutableArray();
 
 
 		public OptPortals() : base(
 			DefaultAliases,
 			"Search for portals that have been fired from the player's portal gun",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -65,6 +66,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

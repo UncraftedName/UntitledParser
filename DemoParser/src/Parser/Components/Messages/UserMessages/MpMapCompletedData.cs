@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -15,7 +16,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public List<MapCompletedInfo> Info;
 
 
-		public MpMapCompletedData(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public MpMapCompletedData(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -28,7 +29,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 				for (int branch = 0; branch < MaxPortal2CoopBranches; branch++) {
 					for (int level = 0; level < MaxPortal2CoopLevelsPerBranch; level++) {
 						if ((bytes[current] & mask) != 0)
-							Info.Add(new MapCompletedInfo {Player = player, Branch = branch, Level = level});
+							Info.Add(new MapCompletedInfo { Player = player, Branch = branch, Level = level });
 						mask <<= 1;
 						if (mask >= 0x0100) {
 							current++;

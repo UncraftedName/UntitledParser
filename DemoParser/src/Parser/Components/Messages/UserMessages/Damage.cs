@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -16,7 +17,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public Vector3 VecFrom;
 
 
-		public Damage(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Damage(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -40,6 +41,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum DamageType : uint {
 			DmgGeneric             = 0,
@@ -74,5 +76,6 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 			DmgDirect              = 1 << 28,
 			DmgBuckshot            = 1 << 29,
 		}
+#pragma warning restore format
 	}
 }

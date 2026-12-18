@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -18,7 +19,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public static implicit operator string(ConsoleCmd cmd) => cmd.Command;
 
 
-		public ConsoleCmd(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public ConsoleCmd(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

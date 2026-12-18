@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
+
 using ConsoleApp.DemoArgProcessing.Options;
 using ConsoleApp.DemoArgProcessing.Options.Hidden;
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 
 namespace ConsoleApp.DemoArgProcessing {
@@ -21,8 +23,7 @@ namespace ConsoleApp.DemoArgProcessing {
 
 
 		public DemoParserSubCommand(IImmutableList<BaseOption<DemoParsingSetupInfo, DemoParsingInfo>> options)
-			: base(options)
-		{
+			: base(options) {
 			_argPaths = new List<FileSystemInfo>();
 			_demoPaths = new SortedSet<FileInfo>(new AlphanumComparatorFileInfo());
 		}

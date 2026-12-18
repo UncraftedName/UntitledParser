@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Parser.Components.Packets.StringTableEntryTypes;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Utils;
+
 using static DemoParser.Parser.EntityStuff.SendPropEnums;
 using static DemoParser.Parser.EntityStuff.SendPropEnums.PropFlag;
 
@@ -20,7 +22,7 @@ namespace DemoParser.Parser.GameState {
 		private readonly SourceDemo _demoRef;
 		private readonly DataTables _dtRef;
 		public int ServerClassBits => ParserUtils.HighestBitIndex((uint)_dtRef.ServerClasses.Count) + 1; // this might be off for powers of 2
-		public PropLookup? FlattenedProps {get;private set;} // not initialized during the server class info
+		public PropLookup? FlattenedProps { get; private set; } // not initialized during the server class info
 
 
 
@@ -78,8 +80,7 @@ namespace DemoParser.Parser.GameState {
 			ISet<(string, string)> excludes,
 			SendTable table,
 			ServerClass serverClass,
-			string prefix)
-		{
+			string prefix) {
 			List<FlattenedProp> fProps = new List<FlattenedProp>(table.SendProps.Count);
 			IterateProps(tableLookup, excludes, table, serverClass, fProps, prefix);
 			if (serverClass.DataTableId == FlattenedProps.Count)
@@ -94,8 +95,7 @@ namespace DemoParser.Parser.GameState {
 			SendTable table,
 			ServerClass serverClass,
 			ICollection<FlattenedProp> fProps,
-			string prefix)
-		{
+			string prefix) {
 			for (int i = 0; i < table.SendProps.Count; i++) {
 				SendTableProp prop = table.SendProps[i];
 				if (_demoRef.DemoInfo.PropFlagChecker.HasFlags(prop.Flags, Exclude, InsideArray) || excludes.Contains((table.Name, prop.Name)))
@@ -186,7 +186,7 @@ namespace DemoParser.Parser.GameState {
 
 
 	// if only we had typedefs...
-	public class PropLookup: List<(ServerClass serverClass, List<FlattenedProp> flattenedProps)> {
-		public PropLookup(int capacity) : base(capacity) {}
+	public class PropLookup : List<(ServerClass serverClass, List<FlattenedProp> flattenedProps)> {
+		public PropLookup(int capacity) : base(capacity) { }
 	}
 }

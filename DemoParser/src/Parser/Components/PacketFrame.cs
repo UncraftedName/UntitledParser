@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -16,7 +17,7 @@ namespace DemoParser.Parser.Components {
 		public PacketType Type;
 
 
-		public PacketFrame(SourceDemo? demoRef) : base(demoRef) {}
+		public PacketFrame(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

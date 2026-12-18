@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 		public uint Port;
 
 
-		public QueryPort(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) {}
+		public QueryPort(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

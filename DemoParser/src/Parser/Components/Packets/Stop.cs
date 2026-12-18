@@ -11,9 +11,9 @@ namespace DemoParser.Parser.Components.Packets {
 		public override bool MayContainData => false;
 
 
-		public Stop(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public Stop(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
-		protected override void Parse(ref BitStreamReader bsr) {}
+		protected override void Parse(ref BitStreamReader bsr) { }
 	}
 }

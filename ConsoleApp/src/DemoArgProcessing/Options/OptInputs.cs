@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
@@ -10,7 +12,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptInputs : DemoOption<OptInputs.InputDisplayMode> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--inputs", "-i"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--inputs", "-i" }.ToImmutableArray();
 
 
 		public enum InputDisplayMode {
@@ -26,7 +28,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"Print user inputs on every tick",
 			"mode",
 			Utils.ParseEnum<InputDisplayMode>,
-			InputDisplayMode.Text) {}
+			InputDisplayMode.Text) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, InputDisplayMode mode, bool isDefault) {
@@ -65,6 +67,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, InputDisplayMode mode, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, InputDisplayMode mode, bool isDefault) { }
 	}
 }

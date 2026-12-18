@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.IO;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
@@ -9,13 +10,13 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptStringTablesDump : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--dump-stringtables"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--dump-stringtables" }.ToImmutableArray();
 
 
 		public OptStringTablesDump() : base(
 			DefaultAliases,
 			$"Dumps string table packet(s)",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -47,6 +48,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

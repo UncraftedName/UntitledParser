@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
 
@@ -88,6 +89,7 @@ namespace DemoParser.Parser.Components.Abstract {
 	public static class PacketFactory {
 
 		public static DemoPacket CreatePacket(SourceDemo dRef, PacketFrame fRef, PacketType packetType) {
+#pragma warning disable format
 			return packetType switch {
 				PacketType.SignOn       => new SignOn      (dRef, fRef),
 				PacketType.Packet       => new Packet      (dRef, fRef),
@@ -100,6 +102,7 @@ namespace DemoParser.Parser.Components.Abstract {
 				PacketType.CustomData   => new CustomData  (dRef, fRef),
 				_ => throw new NotSupportedException($"unknown or unsupported packet type: {packetType}")
 			};
+#pragma warning restore format
 		}
 	}
 

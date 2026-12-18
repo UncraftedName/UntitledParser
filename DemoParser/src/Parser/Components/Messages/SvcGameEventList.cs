@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
@@ -13,7 +14,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public List<GameEventDescription> Descriptors;
 
 
-		public SvcGameEventList(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcGameEventList(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -53,7 +54,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public List<(string Name, EventDescriptorType type)> Keys;
 
 
-		public GameEventDescription(SourceDemo? demoRef) : base(demoRef) {}
+		public GameEventDescription(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

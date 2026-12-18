@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public float Duration;
 
 
-		public Shake(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Shake(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

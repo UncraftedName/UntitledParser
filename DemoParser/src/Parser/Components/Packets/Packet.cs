@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Utils;
@@ -43,10 +44,10 @@ namespace DemoParser.Parser.Components.Packets {
 		public CmdInfo[] PacketInfo;
 		public uint InSequence;
 		public uint OutSequence;
-		public MessageStream MessageStream {get;set;}
+		public MessageStream MessageStream { get; set; }
 
 
-		public Packet(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public Packet(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -87,18 +88,18 @@ namespace DemoParser.Parser.Components.Packets {
 
 		public InterpFlags Flags;
 		private Vector3[] _floats;
-		public ref Vector3 ViewOrigin       => ref _floats[0];
-		public ref Vector3 ViewAngles       => ref _floats[1];
-		public ref Vector3 LocalViewAngles  => ref _floats[2];
-		public ref Vector3 ViewOrigin2      => ref _floats[3];
-		public ref Vector3 ViewAngles2      => ref _floats[4];
+		public ref Vector3 ViewOrigin => ref _floats[0];
+		public ref Vector3 ViewAngles => ref _floats[1];
+		public ref Vector3 LocalViewAngles => ref _floats[2];
+		public ref Vector3 ViewOrigin2 => ref _floats[3];
+		public ref Vector3 ViewAngles2 => ref _floats[4];
 		public ref Vector3 LocalViewAngles2 => ref _floats[5];
 		private static readonly string[] Names = {
 			"view origin", "view angles", "local view angles", "view origin 2", "view angles 2", "local view angles 2"};
-		private static readonly bool[] UseDegreeSymbol = {false, true, true, false, true, true};
+		private static readonly bool[] UseDegreeSymbol = { false, true, true, false, true, true };
 
 
-		public CmdInfo(SourceDemo? demoRef) : base(demoRef) {}
+		public CmdInfo(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -120,6 +121,7 @@ namespace DemoParser.Parser.Components.Packets {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum InterpFlags : uint {
 		None        = 0,
@@ -127,4 +129,5 @@ namespace DemoParser.Parser.Components.Packets {
 		UserAngles2 = 1 << 1,
 		NoInterp    = 1 << 2  // don't interpolate between this and last view
 	}
+#pragma warning restore format
 }

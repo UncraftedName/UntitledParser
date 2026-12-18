@@ -11,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public BitStreamReader Data => _data.FromBeginning();
 
 
-		public SvcPaintMapData(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcPaintMapData(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

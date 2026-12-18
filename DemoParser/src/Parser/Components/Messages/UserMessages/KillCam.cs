@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public byte Unknown;
 
 
-		public KillCam(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public KillCam(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

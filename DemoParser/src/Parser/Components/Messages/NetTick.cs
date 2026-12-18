@@ -13,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public float? HostFrameTimeStdDev;
 
 
-		public NetTick(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetTick(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

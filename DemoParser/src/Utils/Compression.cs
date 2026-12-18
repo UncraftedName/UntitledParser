@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser;
 using DemoParser.Utils.BitStreams;
 
@@ -6,7 +7,7 @@ namespace DemoParser.Utils {
 
 	public static class Compression {
 
-		public const uint LZSS_ID   = 'L' | ('Z' << 8) | ('S' << 16) | ('S' << 24);
+		public const uint LZSS_ID = 'L' | ('Z' << 8) | ('S' << 16) | ('S' << 24);
 		public const uint SNAPPY_ID = 'S' | ('N' << 8) | ('A' << 16) | ('P' << 24);
 
 
@@ -38,7 +39,7 @@ namespace DemoParser.Utils {
 		private static unsafe void DecompressLzss(byte* pDataIn, byte* pDataOut) {
 			int cmdByte = 0;
 			int getCmdByte = 0;
-			for (;;) {
+			while (true) {
 				if (getCmdByte == 0)
 					cmdByte = *pDataIn++;
 				getCmdByte = (getCmdByte + 1) & 0x07;

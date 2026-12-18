@@ -1,4 +1,5 @@
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -10,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public bool Relative;
 		public Vector3 Angle;
 
-		public SvcFixAngle(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcFixAngle(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

@@ -13,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages {
 		private bool _unimplemented;
 
 
-		public SvcUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		// In case of an error, we log the hex string and so does the "unknown" type. This speeds up implementations.

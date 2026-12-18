@@ -1,10 +1,12 @@
 #nullable enable
 using System;
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
+
 using static DemoParser.Parser.Components.Messages.SvcSounds;
 
 namespace DemoParser.Parser.Components.Messages {
@@ -23,7 +25,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public SoundInfo[]? Sounds;
 
 
-		public SvcSounds(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcSounds(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -108,7 +110,7 @@ namespace DemoParser.Parser.Components.Messages {
 		private SoundInfo? _deltaTmp;
 
 
-		public SoundInfo(SourceDemo? demoRef) : base(demoRef) {}
+		public SoundInfo(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		public SoundInfo(SoundInfo si) : base(si.DemoRef) {
@@ -235,8 +237,7 @@ namespace DemoParser.Parser.Components.Messages {
 						if (Delay < 0)
 							Delay *= 10.0f;
 						Delay -= SndDelayOffset;
-					}
-					else {
+					} else {
 						Delay = _deltaTmp.Delay;
 					}
 				}
@@ -283,6 +284,7 @@ namespace DemoParser.Parser.Components.Messages {
 		}
 
 
+#pragma warning disable format
 		[Flags]
 		public enum SoundFlags : uint {
 			None                 = 0,
@@ -302,6 +304,7 @@ namespace DemoParser.Parser.Components.Messages {
 			GenerateGuid         = 1 << 12, // True if we generate the GUID when we send the sound
 			OverridePitch        = 1 << 13
 		}
+#pragma warning restore format
 
 
 		public enum Channel {

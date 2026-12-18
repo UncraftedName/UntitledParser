@@ -1,6 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.EntityStuff;
@@ -94,7 +95,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public bool ParseSuccessful;
 
 
-		public DataTables(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public DataTables(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -110,6 +111,7 @@ namespace DemoParser.Parser.Components.Packets {
 					// if we should stop parsing
 					uint type = dBsr.ReadVarUInt32(); // protobuf message type
 					int size = (int)dBsr.ReadVarUInt32(); // size of message
+
 					// coincidentally, the first message member is the one we are looking for (is_end member)
 					// it's an optional member but it's always set on the dummy final table
 					// every member begins with a tag byte formatted as (field_number << 3) | wire_type
@@ -126,8 +128,7 @@ namespace DemoParser.Parser.Components.Packets {
 						break;
 					}
 				}
-			}
-			else {
+			} else {
 				while (dBsr.ReadBool() && !dBsr.HasOverflowed) {
 					var table = new SendTable(DemoRef);
 					Tables.Add(table);
@@ -200,7 +201,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public List<SendTableProp> SendProps;
 
 
-		public SendTable(SourceDemo? demoRef) : base(demoRef) {}
+		public SendTable(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

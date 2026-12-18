@@ -3,6 +3,7 @@ using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
+
 using static DemoParser.Parser.EntityStuff.SendPropEnums;
 
 namespace DemoParser.Parser.EntityStuff {
@@ -177,6 +178,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 			public override bool HasFlag(long val, PropFlag flag) {
 				return flag switch {
+#pragma warning disable format
 					PropFlag.Unsigned       => CheckBit(val, 00),
 					PropFlag.Coord          => CheckBit(val, 01),
 					PropFlag.NoScale        => CheckBit(val, 02),
@@ -194,6 +196,7 @@ namespace DemoParser.Parser.EntityStuff {
 					PropFlag.CoordMpLp      => CheckBit(val, 14),
 					PropFlag.CoordMpInt     => CheckBit(val, 15),
 					_ => false
+#pragma warning restore format
 				};
 			}
 		}
@@ -202,6 +205,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 			public override bool HasFlag(long val, PropFlag flag) {
 				return flag switch {
+#pragma warning disable format
 					PropFlag.Unsigned       => CheckBit(val, 00),
 					PropFlag.Coord          => CheckBit(val, 01),
 					PropFlag.NoScale        => CheckBit(val, 02),
@@ -222,6 +226,7 @@ namespace DemoParser.Parser.EntityStuff {
 					PropFlag.CellCoordInt   => CheckBit(val, 17),
 					PropFlag.ChangesOften   => CheckBit(val, 18),
 					_ => false
+#pragma warning restore format
 				};
 			}
 		}

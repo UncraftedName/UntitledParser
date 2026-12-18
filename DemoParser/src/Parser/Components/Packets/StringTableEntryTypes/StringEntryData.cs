@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 		internal override bool InlineToString => true;
 		public string Str;
 
-		public StringEntryData(SourceDemo? demoRef, int? decompressedIndex) : base(demoRef, decompressedIndex) {}
+		public StringEntryData(SourceDemo? demoRef, int? decompressedIndex) : base(demoRef, decompressedIndex) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

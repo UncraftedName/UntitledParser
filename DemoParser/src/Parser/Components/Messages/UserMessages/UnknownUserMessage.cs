@@ -7,10 +7,10 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 	// I know how to skip user messages, but the byte array that this prints can be extremely helpful
 	public sealed class UnknownUserMessage : UserMessage {
 
-		public UnknownUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public UnknownUserMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
-		protected override void Parse(ref BitStreamReader bsr) {}
+		protected override void Parse(ref BitStreamReader bsr) { }
 
 
 		public override void PrettyWrite(IPrettyWriter pw) {

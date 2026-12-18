@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -25,7 +26,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public ushort? CommandAcksPending;
 		public byte? PredictedPortalTeleports;
 
-		public UserCmd(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public UserCmd(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -71,7 +72,7 @@ namespace DemoParser.Parser.Components.Packets {
 				$"{(ViewAngleZ.HasValue ? $"{ViewAngleZ.Value:F2}°" : "null ")}");
 			pw.AppendFormat("movement:    {0,11} {1,11} {2,11}\n",
 				$"{(SidewaysMovement.HasValue ? $"{SidewaysMovement.Value:F2}" : "null")} ,",
-				$"{(ForwardMovement.HasValue  ? $"{ForwardMovement.Value:F2}" : "null")} ,",
+				$"{(ForwardMovement.HasValue ? $"{ForwardMovement.Value:F2}" : "null")} ,",
 				$"{(VerticalMovement.HasValue ? $"{VerticalMovement.Value:F2}" : "null")} ");
 			pw.Append($"buttons: {Buttons?.ToString() ?? "null"}\n");
 			pw.Append($"impulse: {Impulse?.ToString() ?? "null"}\n");
@@ -89,6 +90,7 @@ namespace DemoParser.Parser.Components.Packets {
 	}
 
 
+#pragma warning disable format
 	// https://github.com/alliedmodders/hl2sdk/blob/portal2/game/shared/in_buttons.h
 	// se2007/game/shared/in_buttons.h
 	[Flags]
@@ -127,4 +129,5 @@ namespace DemoParser.Parser.Components.Packets {
 		Ability3        = 1 << 30,
 		Ability4        = 1 << 31
 	}
+#pragma warning restore format
 }

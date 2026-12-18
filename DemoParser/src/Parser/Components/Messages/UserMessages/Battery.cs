@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		// range: 0 - 100
 		public ushort BatteryVal;
 
-		public Battery(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Battery(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

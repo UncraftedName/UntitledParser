@@ -9,7 +9,7 @@ namespace ConsoleApp {
 	[AttributeUsage(AttributeTargets.Assembly)]
 	public class BuildDateAttribute : Attribute {
 
-		private DateTime DateTime {get;}
+		private DateTime DateTime { get; }
 
 		public BuildDateAttribute(string value) {
 			DateTime = DateTime.ParseExact(value, "yyyyMMddHHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None);

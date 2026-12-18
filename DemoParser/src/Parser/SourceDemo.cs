@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Packets;
@@ -60,7 +61,7 @@ namespace DemoParser.Parser {
 
 
 		public SourceDemo(string fileDir, IProgress<double>? parseProgress = null, TimingAdjustment.SequenceType sequenceType = TimingAdjustment.SequenceType.MidDemo)
-			: this(new FileInfo(fileDir), parseProgress, sequenceType) {}
+			: this(new FileInfo(fileDir), parseProgress, sequenceType) { }
 
 
 		public SourceDemo(FileInfo file, IProgress<double>? parseProgress = null, TimingAdjustment.SequenceType sequenceType = TimingAdjustment.SequenceType.MidDemo) {
@@ -125,7 +126,7 @@ namespace DemoParser.Parser {
 			EndTick = this.FilterForPacket<Packet>().Where(p => p.GetType() == typeof(Packet)).Select(p => p.Tick).Where(i => i >= 0).Max();
 			EndAdjustmentTick ??= EndTick;
 			DemoParseResult |= DemoParseResult.Success;
-			end:
+		end:
 			if (_bsr.HasOverflowed)
 				DemoParseResult |= DemoParseResult.ReaderOverflowed;
 		}
@@ -168,6 +169,7 @@ namespace DemoParser.Parser {
 	}
 
 
+#pragma warning disable format
 	// flags that get set during parsing, gives a way for other projects to figure out how much data we got, very WIP
 	[Flags]
 	public enum DemoParseResult {
@@ -178,4 +180,5 @@ namespace DemoParser.Parser {
 		DataTooLong       = 1 << 4,
 		ReaderOverflowed  = 1 << 5,
 	}
+#pragma warning restore format
 }

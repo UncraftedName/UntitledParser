@@ -30,7 +30,7 @@ namespace DemoParser.Utils {
 
 		// https://stackoverflow.com/questions/18781027/regex-camel-case-to-underscore-ignore-first-occurrence
 		public static string CamelCaseToUnderscore(string str) {
-			return string.Concat(str.Select((x,i) => i > 0 && char.IsUpper(x) ? "_" + x : x.ToString())).ToUpper();
+			return string.Concat(str.Select((x, i) => i > 0 && char.IsUpper(x) ? "_" + x : x.ToString())).ToUpper();
 		}
 
 
@@ -70,15 +70,15 @@ namespace DemoParser.Utils {
 			foreach (char c in str) {
 				switch (c) {
 					case '\"': lit.Append("\\\""); break;
-					case '\\': lit.Append(@"\\");  break;
-					case '\0': lit.Append("\\0");  break;
-					case '\a': lit.Append("\\a");  break;
-					case '\b': lit.Append("\\b");  break;
-					case '\f': lit.Append("\\f");  break;
-					case '\n': lit.Append("\\n");  break;
-					case '\r': lit.Append("\\r");  break;
-					case '\t': lit.Append("\\t");  break;
-					case '\v': lit.Append("\\v");  break;
+					case '\\': lit.Append(@"\\"); break;
+					case '\0': lit.Append("\\0"); break;
+					case '\a': lit.Append("\\a"); break;
+					case '\b': lit.Append("\\b"); break;
+					case '\f': lit.Append("\\f"); break;
+					case '\n': lit.Append("\\n"); break;
+					case '\r': lit.Append("\\r"); break;
+					case '\t': lit.Append("\\t"); break;
+					case '\v': lit.Append("\\v"); break;
 					default:
 						if (char.GetUnicodeCategory(c) != UnicodeCategory.Control) {
 							lit.Append(c);
