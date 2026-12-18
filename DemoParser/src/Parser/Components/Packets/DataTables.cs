@@ -145,8 +145,10 @@ namespace DemoParser.Parser.Components.Packets {
 			ParseSuccessful = true;
 
 			// hack to detect tf2 game
-			if (DemoInfo.Game == SourceGame.PORTAL_1_1910503 && ServerClasses.Any(serverClass => serverClass.ClassName == "CTFBat"))
+			if (DemoInfo.Game == SourceGame.PORTAL_1_1910503 && ServerClasses.Any(serverClass => serverClass.ClassName == "CTFBat")) {
 				DemoInfo.Game = SourceGame.TF2;
+				DemoRef.DemoParseResult &= ~DemoParseResult.EntParsingEnabled;
+			}
 
 			// in case SvcServerInfo parsing fails
 			GameState.EntBaseLines ??= new EntityBaseLines(DemoRef!, ServerClasses.Count);
