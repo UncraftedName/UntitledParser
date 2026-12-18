@@ -36,8 +36,11 @@ namespace DemoParser.Parser.GameState {
 
 			FlattenedProps = new PropLookup(_dtRef.ServerClasses.Count);
 
+			// can't look up table by ID, see https://github.com/UncraftedName/UntitledParser/issues/12
+			IDictionary<string, SendTable> tableLookupDict = _dtRef.Tables.ToDictionary(table => table.Name);
+
 			foreach (ServerClass serverClass in _dtRef.ServerClasses) {
-				SendTable table = _dtRef.Tables[serverClass.DataTableId];
+				SendTable table = tableLookupDict[serverClass.DataTableName];
 				GatherProps(tableLookup, GatherExcludes(tableLookup, table), table, serverClass, "");
 				SortProps(FlattenedProps[serverClass.DataTableId].flattenedProps);
 			}
