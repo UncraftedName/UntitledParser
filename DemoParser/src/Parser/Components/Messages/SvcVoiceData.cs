@@ -1,7 +1,8 @@
+using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
-using System;
 
 namespace DemoParser.Parser.Components.Messages;
 
@@ -12,7 +13,7 @@ public class SvcVoiceData : DemoMessage {
 	public int BitLen;
 	public bool[]? Unknown;
 
-	public SvcVoiceData(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+	public SvcVoiceData(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 	protected override void Parse(ref BitStreamReader bsr) {
@@ -31,7 +32,7 @@ public class SvcVoiceData : DemoMessage {
 		pw.AppendLine($"client: {FromClient}");
 		pw.AppendLine($"proximity: {Proximity}");
 		pw.Append($"bit length: {BitLen}");
-		if (Unknown != null ) {
+		if (Unknown != null) {
 			pw.AppendLine();
 			pw.Append("unknown bits: ");
 			foreach (var v in Unknown) {

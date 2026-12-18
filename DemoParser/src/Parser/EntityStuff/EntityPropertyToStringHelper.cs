@@ -4,7 +4,9 @@ using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using System.Text.RegularExpressions;
+
 using DemoParser.Utils;
+
 using static DemoParser.Parser.EntityStuff.SendPropEnums;
 
 namespace DemoParser.Parser.EntityStuff {

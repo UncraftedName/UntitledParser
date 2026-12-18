@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public BitStreamReader Data => _data.FromBeginning();
 
 
-		public SvcEntityMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcEntityMessage(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

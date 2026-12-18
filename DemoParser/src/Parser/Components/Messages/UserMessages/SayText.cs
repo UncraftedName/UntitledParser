@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		//public bool? Unknown; // this is either "chat" or "text all chat"
 
 
-		public SayText(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SayText(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

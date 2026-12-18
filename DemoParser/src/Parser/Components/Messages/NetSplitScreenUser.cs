@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public bool Bool;
 
 
-		public NetSplitScreenUser(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetSplitScreenUser(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -13,7 +14,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public byte R, G, B, A;
 
 
-		public Fade(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Fade(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -36,6 +37,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum FadeFlags : ushort {
 		None     = 0,
@@ -45,4 +47,5 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		StayOut  = 1 << 3, // ignores the duration, stays faded out until new ScreenFade message received
 		Purge    = 1 << 4  // Purges all other fades, replacing them with this one
 	}
+#pragma warning restore format
 }

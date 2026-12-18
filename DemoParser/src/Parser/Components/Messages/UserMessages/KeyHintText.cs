@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public string KeyString;
 
 
-		public KeyHintText(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public KeyHintText(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

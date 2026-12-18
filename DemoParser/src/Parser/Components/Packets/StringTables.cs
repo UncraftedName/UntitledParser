@@ -1,6 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -56,7 +57,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public List<StringTable> Tables;
 
 
-		public StringTables(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public StringTables(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -94,7 +95,7 @@ namespace DemoParser.Parser.Components.Packets {
 		internal short? MaxEntries; // initialized in the manager
 
 
-		public StringTable(SourceDemo? demoRef) : base(demoRef) {}
+		public StringTable(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -147,8 +148,7 @@ namespace DemoParser.Parser.Components.Packets {
 					tableClass.PrettyWrite(pw);
 				}
 				pw.FutureIndent--;
-			}
-			else {
+			} else {
 				pw.Append("no table classes");
 			}
 			pw.FutureIndent--;
@@ -231,7 +231,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public string? Data;
 
 
-		public StringTableClass(SourceDemo? demoRef) : base(demoRef) {}
+		public StringTableClass(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

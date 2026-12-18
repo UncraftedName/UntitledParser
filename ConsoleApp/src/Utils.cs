@@ -193,14 +193,14 @@ namespace ConsoleApp {
 	/// Throw this when doing console parsing if the user made a mistake.
 	/// </summary>
 	public class ArgProcessUserException : Exception {
-		public ArgProcessUserException(string message) : base(message) {}
+		public ArgProcessUserException(string message) : base(message) { }
 	}
 
 
 	/// <summary>
 	/// Throw this when doing console parsing if a programmer made a mistake.
 	/// </summary>
-	public class ArgProcessProgrammerException: Exception {
-		public ArgProcessProgrammerException(string message) : base(message) {}
+	public class ArgProcessProgrammerException : Exception {
+		public ArgProcessProgrammerException(string message) : base(message) { }
 	}
 }

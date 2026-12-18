@@ -1,11 +1,13 @@
 using System.IO;
 using System.Linq;
 using System.Text;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Utils;
+
 using NUnit.Framework;
 
 namespace Tests {

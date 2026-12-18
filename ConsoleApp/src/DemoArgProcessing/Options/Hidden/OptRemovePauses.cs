@@ -2,6 +2,7 @@ using System;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Messages;
@@ -11,10 +12,10 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptRemovePauses : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--remove-pauses"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--remove-pauses" }.ToImmutableArray();
 
 
-		public OptRemovePauses() : base(DefaultAliases, "Create a new demo without pauses", true) {}
+		public OptRemovePauses() : base(DefaultAliases, "Create a new demo without pauses", true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -41,7 +42,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 			foreach (PacketFrame frame in demo.Frames) {
 				bool writeFrame = frame.Packet switch {
 					Packet packet when packet.MessageStream.All(dm => dm is NetNop) => false,
-					ConsoleCmd {Command: "gameui_activate"} => false,
+					ConsoleCmd { Command: "gameui_activate" } => false,
 					_ => true
 				};
 				if (writeFrame) {
@@ -53,6 +54,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

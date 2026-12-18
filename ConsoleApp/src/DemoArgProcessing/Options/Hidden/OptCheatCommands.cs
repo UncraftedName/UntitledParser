@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
@@ -11,14 +12,14 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptCheatCommands : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--cheat-commands"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--cheat-commands" }.ToImmutableArray();
 
 
 		public OptCheatCommands() : base(
 			DefaultAliases,
 			"Search for commands which are suspected to be cheat commands." +
 			"\nNote that the list of commands is designed for portal 1 and is incomplete.",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -53,6 +54,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

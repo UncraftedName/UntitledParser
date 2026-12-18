@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public string Str;
 
 
-		public HudText(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public HudText(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

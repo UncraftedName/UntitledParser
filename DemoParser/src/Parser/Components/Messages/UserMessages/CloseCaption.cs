@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -12,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public CloseCaptionFlags Flags;
 
 
-		public CloseCaption(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public CloseCaption(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -30,6 +31,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum CloseCaptionFlags : byte {
 		None          = 0,
@@ -38,4 +40,5 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		GenderMale    = 1 << 2,
 		GenderFemale  = 1 << 3
 	}
+#pragma warning restore format
 }

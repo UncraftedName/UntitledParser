@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Utils.BitStreams;
+
 using NUnit.Framework;
 
 namespace Tests {
@@ -24,7 +26,7 @@ namespace Tests {
 			var random = new Random(0);
 			BitStreamWriter bsw = new BitStreamWriter();
 			List<bool> bools = new List<bool>();
-			for (int _ = 0; _ < Iterations; _++)  {
+			for (int _ = 0; _ < Iterations; _++) {
 				bool r = random.NextDouble() >= .5;
 				bools.Add(r);
 				bsw.WriteBool(r);
@@ -42,7 +44,7 @@ namespace Tests {
 			BitStreamWriter bsw = new BitStreamWriter();
 			List<(uint val, int size)> bits = new List<(uint val, int size)>();
 
-			for (int _ = 0; _ < Iterations; _++)  {
+			for (int _ = 0; _ < Iterations; _++) {
 				(uint val, int size) r = ((uint)random.Next(), random.Next(1, 33));
 				r.val &= uint.MaxValue >> (32 - r.size);
 				bits.Add(r);
@@ -61,7 +63,7 @@ namespace Tests {
 			BitStreamWriter bsw = new BitStreamWriter();
 			List<(int val, int size)> bits = new List<(int val, int size)>();
 
-			for (int _ = 0; _ < Iterations; _++)  {
+			for (int _ = 0; _ < Iterations; _++) {
 				(int val, int size) r = (random.Next(), random.Next(1, 33));
 				r.val &= int.MaxValue >> (32 - r.size);
 				if ((r.val & (1 << (r.size - 1))) != 0) // sign extend, not necessary for primitive types
@@ -82,7 +84,7 @@ namespace Tests {
 			BitStreamWriter bsw = new BitStreamWriter();
 			List<(uint? val, int size)> bits = new List<(uint? val, int size)>();
 
-			for (int _ = 0; _ < Iterations; _++)  {
+			for (int _ = 0; _ < Iterations; _++) {
 				bool rBool = random.NextDouble() >= 0.5;
 				(uint? val, int size) r = (rBool ? (uint?)null : (uint)random.Next(), random.Next(1, 33));
 				r.val &= uint.MaxValue >> (32 - r.size);
@@ -182,6 +184,7 @@ namespace Tests {
 				bsw.EditBitsAtIndex(rand, skipBefore, bitLen);
 				if ((bitLen & 0x07) != 0)
 					rand[^1] &= (byte)(0xff >> (8 - (bitLen & 0x07))); // get rid of unused bits
+
 				// okay, now lets read and compare to the rand array
 				BitStreamReader bsr = new BitStreamReader(bsw);
 				bsr.SkipBits(skipBefore);
@@ -281,7 +284,7 @@ namespace Tests {
 
 		[Test, Parallelizable(ParallelScope.Self)]
 		public void CheckReaderOverflow() {
-			BitStreamReader bsr = new BitStreamReader(new byte[] {2});
+			BitStreamReader bsr = new BitStreamReader(new byte[] { 2 });
 			for (int i = 0; i < 2; i++) {
 				bsr.ReadULong(20);
 				// best thing I can think of is that none of these should throw exceptions

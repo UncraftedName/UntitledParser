@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public byte Level;
 
 
-		public MpMapCompleted(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public MpMapCompleted(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -27,6 +27,6 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 
 
 	public class MpMapIncomplete : MpMapCompleted {
-		public MpMapIncomplete(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public MpMapIncomplete(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 	}
 }

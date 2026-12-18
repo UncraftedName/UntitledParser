@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Utils;
+
 using static DemoParser.Parser.SourceGame;
 
 namespace DemoParser.Parser {
@@ -58,8 +60,8 @@ namespace DemoParser.Parser {
 
 
 		private static readonly IReadOnlyDictionary<(uint demoProtocol, uint networkProtocol), SourceGame> GameLookup
-			= new Dictionary<(uint, uint), SourceGame>
-			{
+			= new Dictionary<(uint, uint), SourceGame> {
+#pragma warning disable format
 				[(3, 7)]    = HL2_OE,
 				[(3, 14)]   = PORTAL_1_3420,
 				[(3, 15)]   = PORTAL_1_5135,
@@ -74,6 +76,7 @@ namespace DemoParser.Parser {
 				[(4, 2042)] = L4D2_2042,
 				[(4, 2100)] = L4D2_2203,
 				[(4, 13703)] = PORTAL_REVOLUTION,
+#pragma warning restore format
 			};
 
 

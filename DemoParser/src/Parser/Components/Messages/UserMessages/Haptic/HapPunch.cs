@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages.Haptic {
 		public float F1, F2, F3;
 
 
-		public HapPunch(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public HapPunch(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

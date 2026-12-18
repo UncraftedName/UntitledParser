@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
+
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
 
@@ -8,14 +9,14 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptPositionDump : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--position-dump"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--position-dump" }.ToImmutableArray();
 
 		public OptPositionDump() : base(
 			DefaultAliases,
 			"Dump player's 1 position and angles on every tick in the following format:" +
 			"\n|tick|~|x,y,z|pitch,yaw,roll|" +
 			"\nIntended use is for the demo overlay render.",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -42,6 +43,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

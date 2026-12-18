@@ -19,13 +19,13 @@ namespace ConsoleApp.GenericArgProcessing {
 		private readonly OptHelp _optHelp = new OptHelp();
 		private readonly OptHelpAll _optHelpAll = new OptHelpAll();
 		private readonly OptVersion _optVersion = new OptVersion();
-		public abstract string VersionString {get;}
-		public abstract string UsageString {get;}
+		public abstract string VersionString { get; }
+		public abstract string UsageString { get; }
 
 
 		// order matters here, this is the same order in which the options will get processed
 		protected BaseSubCommand(IImmutableList<BaseOption<TSetup, TInfo>> options) {
-			_options = new BaseOption<TSetup, TInfo>[] {_optHelp, _optHelpAll, _optVersion}.Concat(options).ToImmutableArray();
+			_options = new BaseOption<TSetup, TInfo>[] { _optHelp, _optHelpAll, _optVersion }.Concat(options).ToImmutableArray();
 			HashSet<string> aliasSet = new HashSet<string>();
 			foreach (var option in options) {
 				if (option.Aliases.Count == 0)
@@ -92,7 +92,7 @@ namespace ConsoleApp.GenericArgProcessing {
 							}
 							break;
 						default:
-							throw new ArgProcessProgrammerException( $"invalid arity \"{option.Arity}\"");
+							throw new ArgProcessProgrammerException($"invalid arity \"{option.Arity}\"");
 					}
 				} else {
 					if (!ParseDefaultArgument(arg, out string? failReason)) {
@@ -245,29 +245,29 @@ namespace ConsoleApp.GenericArgProcessing {
 
 		private abstract class OptBuiltIn : BaseOptionNoArg<TSetup, TInfo> {
 			protected OptBuiltIn(IImmutableList<string> aliases, string description, bool hidden = false)
-				: base(aliases, description, hidden) {}
-			public sealed override void AfterParse(TSetup setupObj) {}
-			public sealed override void Process(TInfo infoObj) {}
-			public sealed override void PostProcess(TInfo infoObj) {}
+				: base(aliases, description, hidden) { }
+			public sealed override void AfterParse(TSetup setupObj) { }
+			public sealed override void Process(TInfo infoObj) { }
+			public sealed override void PostProcess(TInfo infoObj) { }
 		}
 
 
 		private class OptHelp : OptBuiltIn {
-			public OptHelp() : base(new[] {"--help"}.ToImmutableArray(),
-				$"Print help text and exit, to see all options use '{OptHelpAll.DefaultAlias}'") {}
+			public OptHelp() : base(new[] { "--help" }.ToImmutableArray(),
+				$"Print help text and exit, to see all options use '{OptHelpAll.DefaultAlias}'") { }
 		}
 
 
 		private class OptHelpAll : OptBuiltIn {
 			public const string DefaultAlias = "--help-all";
-			public OptHelpAll() : base(new[] {DefaultAlias}.ToImmutableArray(),
-				"Print help text including hidden options and exit", true) {}
+			public OptHelpAll() : base(new[] { DefaultAlias }.ToImmutableArray(),
+				"Print help text including hidden options and exit", true) { }
 		}
 
 
 		private class OptVersion : OptBuiltIn {
-			public OptVersion() : base(new[] {"--version"}.ToImmutableArray(),
-				"Print program version and exit") {}
+			public OptVersion() : base(new[] { "--version" }.ToImmutableArray(),
+				"Print program version and exit") { }
 		}
 
 		#endregion

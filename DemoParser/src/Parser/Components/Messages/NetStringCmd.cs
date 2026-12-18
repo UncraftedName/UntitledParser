@@ -8,7 +8,7 @@ namespace DemoParser.Parser.Components.Messages {
 
 		public string Command;
 
-		public NetStringCmd(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetStringCmd(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

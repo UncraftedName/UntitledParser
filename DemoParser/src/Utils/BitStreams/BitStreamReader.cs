@@ -12,7 +12,7 @@ namespace DemoParser.Utils.BitStreams {
 		public readonly int BitLength;
 		public readonly int AbsoluteStart; // index of first readable bit
 		private ulong _prefetch; // we fetch 8 bytes at a time and mostly fiddle with that
-		public int AbsoluteBitIndex {get;private set;}
+		public int AbsoluteBitIndex { get; private set; }
 		public int CurrentBitIndex {
 			readonly get => AbsoluteBitIndex - AbsoluteStart;
 			set {
@@ -24,13 +24,13 @@ namespace DemoParser.Utils.BitStreams {
 
 		// Used for informative messages, better (and faster) than exceptions. If we're overflowed we just return
 		// default values. It's the responsibility of callers to check the overflow flag.
-		public bool HasOverflowed {get;private set;}
+		public bool HasOverflowed { get; private set; }
 
 
-		public BitStreamReader(byte[] data) : this(data, data.Length * 8, 0) {}
+		public BitStreamReader(byte[] data) : this(data, data.Length * 8, 0) { }
 
 
-		public BitStreamReader(byte[] data, int bitLength, int start) : this(data, bitLength, start, false) {}
+		public BitStreamReader(byte[] data, int bitLength, int start) : this(data, bitLength, start, false) { }
 
 
 		private BitStreamReader(byte[] data, int bitLength, int start, bool hasOverflowed) {
@@ -272,7 +272,7 @@ namespace DemoParser.Utils.BitStreams {
 
 		// for all 'IfExists' methods - read one bit, if it's set, read the desired field
 
-		public byte? ReadByteIfExists() => ReadBool() ? ReadByte() : (byte?) null;
+		public byte? ReadByteIfExists() => ReadBool() ? ReadByte() : (byte?)null;
 		public uint? ReadUIntIfExists() => ReadBool() ? ReadUInt() : (uint?)null;
 		public ushort? ReadUShortIfExists() => ReadBool() ? ReadUShort() : (ushort?)null;
 		public short? ReadSShortIfExists() => ReadBool() ? ReadSShort() : (short?)null;

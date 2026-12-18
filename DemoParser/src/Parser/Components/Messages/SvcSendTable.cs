@@ -11,7 +11,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public BitStreamReader Props => _props.FromBeginning();
 
 
-		public SvcSendTable(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcSendTable(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		// I don't think I've seen this in demos yet, I'll just log it for now and deal with it later

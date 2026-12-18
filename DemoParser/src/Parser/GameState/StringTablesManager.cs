@@ -1,12 +1,14 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
+
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
 
 namespace DemoParser.Parser.GameState {
 
 	public static class TableNames {
+#pragma warning disable format
 		public const string Downloadables       = "downloadables";
 		public const string ModelPreCache       = "modelprecache";
 		public const string GenericPreCache     = "genericprecache";
@@ -28,6 +30,7 @@ namespace DemoParser.Parser.GameState {
 		// custom?
 		public const string DynamicModels       = "DynamicModels";
 		public const string ServerMapCycle      = "ServerMapCycle";
+#pragma warning restore format
 	}
 
 
@@ -151,6 +154,7 @@ namespace DemoParser.Parser.GameState {
 
 
 		public MutableStringTable(SvcCreateStringTable tableInfo) {
+#pragma warning disable format
 			Name              = tableInfo.TableName;
 			MaxEntries        = tableInfo.MaxEntries;
 			UserDataFixedSize = tableInfo.UserDataFixedSize;
@@ -159,6 +163,7 @@ namespace DemoParser.Parser.GameState {
 			Flags             = tableInfo.Flags;
 			Entries = new List<StringTableEntry>();
 			Classes = new List<StringTableClass>();
+#pragma warning restore format
 		}
 
 

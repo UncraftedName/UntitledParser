@@ -1,8 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
+
 using static DemoParser.Parser.Components.Packets.StringTableEntryTypes.PlayerInfo.CSteamId.EAccountType;
 using static DemoParser.Parser.Components.Packets.StringTableEntryTypes.PlayerInfo.CSteamId.EChatSteamIDInstanceFlags;
 
@@ -26,13 +28,13 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 		public byte FilesDownloaded; // this counter increases each time the server downloaded a new file
 
 
-		public PlayerInfo(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) {}
+		public PlayerInfo(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) { }
 
 
 		// we're reading a player_info_t, so take alignment into account
 		protected override void Parse(ref BitStreamReader bsr) {
-            if (DemoInfo.NewDemoProtocol && !DemoInfo.Game.IsLeft4Dead1())
-                SteamId = (CSteamId)bsr.ReadULong();
+			if (DemoInfo.NewDemoProtocol && !DemoInfo.Game.IsLeft4Dead1())
+				SteamId = (CSteamId)bsr.ReadULong();
 			Name = bsr.ReadStringOfLength(MaxPlayerNameLength);
 			UserId = bsr.ReadSInt();
 			Guid = bsr.ReadStringOfLength(SignedGuidLen + 1);
@@ -42,7 +44,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 			FakePlayer = bsr.ReadByte() != 0;
 			IsHlTv = bsr.ReadByte() != 0;
 			bsr.SkipBytes(2);
-			CustomFiles = new[] {bsr.ReadUInt(), bsr.ReadUInt(), bsr.ReadUInt(), bsr.ReadUInt()};
+			CustomFiles = new[] { bsr.ReadUInt(), bsr.ReadUInt(), bsr.ReadUInt(), bsr.ReadUInt() };
 			FilesDownloaded = bsr.ReadByte();
 			bsr.SkipBytes(3);
 			// for demo protocol 4 there's 4 additional bytes somewhere for some reason
@@ -72,7 +74,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 		public struct CSteamId {
 
 			[field: FieldOffset(0)]
-			public ulong m_unAll64Bits {get;set;}
+			public ulong m_unAll64Bits { get; set; }
 
 			public static implicit operator ulong(CSteamId c) => c.m_unAll64Bits;
 			public static explicit operator CSteamId(ulong u) => new CSteamId(u);

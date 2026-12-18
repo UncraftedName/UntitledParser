@@ -1,4 +1,5 @@
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -11,7 +12,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 		public byte[]? Values;
 
 
-		public LightStyle(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) {}
+		public LightStyle(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

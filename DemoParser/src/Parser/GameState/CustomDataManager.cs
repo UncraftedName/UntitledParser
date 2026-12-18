@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Packets.CustomDataTypes;
 
@@ -27,14 +28,16 @@ namespace DemoParser.Parser.GameState {
 
 		public CustomDataMessage CreateCustomDataMessage(string? type) {
 			return type switch {
+#pragma warning disable format
 				"RadialMenuMouseCallback" => new RadialMouseMenuCallback (_demoRef),
 				_                         => new UnknownCustomDataMessage(_demoRef)
+#pragma warning restore format
 			};
 		}
 	}
 
 
 	public abstract class CustomDataMessage : DemoComponent {
-		protected CustomDataMessage(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) {}
+		protected CustomDataMessage(SourceDemo? demoRef, int? decompressedIndex = null) : base(demoRef, decompressedIndex) { }
 	}
 }

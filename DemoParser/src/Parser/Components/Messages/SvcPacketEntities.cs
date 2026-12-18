@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Parser.GameState;
@@ -25,7 +26,7 @@ namespace DemoParser.Parser.Components.Messages {
 
 		public bool ParseSuccess;
 
-		public SvcPacketEntities(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcPacketEntities(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

@@ -1,11 +1,12 @@
 using System.Collections.Immutable;
+
 using ConsoleApp.GenericArgProcessing;
 
 namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptOverwrite : DemoOption<bool> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--overwrite"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--overwrite" }.ToImmutableArray();
 
 
 		private static bool ParseBool(string s) {
@@ -26,7 +27,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 			"prompt",
 			ParseBool,
 			true, // default value must also be set in BaseDemoOption
-			true) {}
+			true) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, bool arg, bool isDefault) {
@@ -35,9 +36,9 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		protected override void Process(DemoParsingInfo infoObj, bool arg, bool isDefault) {}
+		protected override void Process(DemoParsingInfo infoObj, bool arg, bool isDefault) { }
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, bool arg, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, bool arg, bool isDefault) { }
 	}
 }

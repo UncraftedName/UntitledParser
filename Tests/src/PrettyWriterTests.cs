@@ -1,7 +1,9 @@
 using System;
 using System.IO;
 using System.Text;
+
 using DemoParser.Utils;
+
 using NUnit.Framework;
 
 namespace Tests {

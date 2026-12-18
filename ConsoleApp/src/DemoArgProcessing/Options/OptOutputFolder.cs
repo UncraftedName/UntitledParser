@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Immutable;
 using System.IO;
+
 using ConsoleApp.GenericArgProcessing;
 
 namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptOutputFolder : DemoOption<string> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--output-folder", "-o"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--output-folder", "-o" }.ToImmutableArray();
 
 
 		public OptOutputFolder() : base(
@@ -16,7 +17,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"If set, any options that generate files will output to this folder; useful when checking many demos",
 			"path",
 			ValidateFolderName,
-			".") {}
+			".") { }
 
 
 		private static string ValidateFolderName(string name) {
@@ -34,7 +35,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		protected override void Process(DemoParsingInfo infoObj, string arg, bool isDefault) {}
-		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) {}
+		protected override void Process(DemoParsingInfo infoObj, string arg, bool isDefault) { }
+		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) { }
 	}
 }

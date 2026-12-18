@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Utils;
 
@@ -25,8 +26,7 @@ namespace DemoParser.Parser.EntityStuff {
 
 
 		public Delta(int entIndex, ServerClass serverClass, IReadOnlyList<(int propIndex, EntityProperty prop)> props)
-			: base(serverClass)
-		{
+			: base(serverClass) {
 			EntIndex = entIndex;
 			Props = props;
 		}
@@ -61,8 +61,7 @@ namespace DemoParser.Parser.EntityStuff {
 			IReadOnlyList<(int propIndex, EntityProperty prop)> props,
 			uint serial,
 			bool @new)
-			: base(entIndex, serverClass, props)
-		{
+			: base(entIndex, serverClass, props) {
 			Serial = serial;
 			New = @new;
 		}

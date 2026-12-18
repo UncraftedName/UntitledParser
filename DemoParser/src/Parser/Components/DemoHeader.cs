@@ -19,7 +19,7 @@ namespace DemoParser.Parser.Components {
 		public uint SignOnLength;
 
 
-		public DemoHeader(SourceDemo? demoRef) : base(demoRef) {}
+		public DemoHeader(SourceDemo? demoRef) : base(demoRef) { }
 
 		protected override void Parse(ref BitStreamReader bsr) {
 			FileStamp = bsr.ReadStringOfLength(8);

@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public byte Quality; // if 255, this a new version of this message (from hl2_src)
 		public int? SampleRate;
 
-		public SvcVoiceInit(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcVoiceInit(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

@@ -4,6 +4,7 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Numerics;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
@@ -17,13 +18,13 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptSmoothGlessHops : DemoOption {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--smooth-jumps"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--smooth-jumps" }.ToImmutableArray();
 
 
 		public OptSmoothGlessHops() : base(
 			DefaultAliases,
 			"Create a new demo with smoother jumps, main use is for rendering demos with lots of standing glitchless hops. Only designed to work for portal 1 unpack.",
-			true) {}
+			true) { }
 
 
 		public override void AfterParse(DemoParsingSetupInfo setupObj) {
@@ -72,8 +73,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 			IEnumerable<InstanceBaseline> baselines;
 			StringTables? st = demo.FilterForPacket<StringTables>().SingleOrDefault();
 
-			if (st != null)
-			{
+			if (st != null) {
 				// look through StringTables
 				baselines = st.Tables
 					.Where(table => table.Name == TableNames.InstanceBaseLine)
@@ -148,7 +148,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 				if (prevViewOffsetProp != null) {
 					BitStreamWriter vecBytes = new BitStreamWriter();
 					Vector3 oldOrigin = packet.PacketInfo[0].ViewOrigin;
-					vecBytes.WriteVector3(oldOrigin with {Z = oldOrigin.Z + prevViewOffsetProp.Value});
+					vecBytes.WriteVector3(oldOrigin with { Z = oldOrigin.Z + prevViewOffsetProp.Value });
 					// edit the pos in the cmdinfo - the origin in the ent data isn't used during demo playback
 					bsw.EditBitsAtIndex(vecBytes, packet.Reader.AbsoluteStart + 32);
 				}
@@ -158,6 +158,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		public override void PostProcess(DemoParsingInfo infoObj) {}
+		public override void PostProcess(DemoParsingInfo infoObj) { }
 	}
 }

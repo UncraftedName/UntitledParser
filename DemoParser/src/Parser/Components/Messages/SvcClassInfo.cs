@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Diagnostics.CodeAnalysis;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
@@ -15,7 +16,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public ushort ClassCount;
 
 
-		public SvcClassInfo(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcClassInfo(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

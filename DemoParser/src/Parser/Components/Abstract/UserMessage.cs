@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Parser.Components.Messages.UserMessages.Haptic;
 
@@ -333,7 +334,7 @@ namespace DemoParser.Parser.Components.Abstract {
 			UserMessageType.PZEndGameVoteStatsMsg
 		};
 
-		public static readonly IReadOnlyList<UserMessageType> L4D2042Table = L4D2000Table.Concat(new [] {
+		public static readonly IReadOnlyList<UserMessageType> L4D2042Table = L4D2000Table.Concat(new[] {
 			UserMessageType.VoteStart, // added between 2000 and 2012
 			UserMessageType.VotePass, // added between 2000 and 2012
 			UserMessageType.VoteFailed, // added between 2000 and 2012, called VoteFail in l4d2
@@ -508,6 +509,7 @@ namespace DemoParser.Parser.Components.Abstract {
 			if (EmptyMessages.Contains(messageType))
 				return new EmptyUserMessage(dRef, val);
 
+#pragma warning disable format
 			return messageType switch {
 				UserMessageType.CloseCaption         => new CloseCaption      (dRef, val),
 				UserMessageType.AchievementEvent     => new AchievementEvent  (dRef, val),
@@ -547,6 +549,7 @@ namespace DemoParser.Parser.Components.Abstract {
 				UserMessageType.ScoreboardTempUpdate => new ScoreboardTempUpdate(dRef, val),
 				_ => null // I do a check for this so that I don't have to allocate the unknown type twice
 			};
+#pragma warning restore format
 		}
 	}
 

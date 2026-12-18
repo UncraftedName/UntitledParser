@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
@@ -20,7 +21,7 @@ namespace DemoParser.Parser.Components.Packets {
 		public CustomDataMessage? Data;
 
 
-		public CustomData(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public CustomData(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

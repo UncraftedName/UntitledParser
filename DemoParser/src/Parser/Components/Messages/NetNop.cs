@@ -10,10 +10,10 @@ namespace DemoParser.Parser.Components.Messages {
 		public override bool MayContainData => false;
 
 
-		public NetNop(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetNop(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
-		protected override void Parse(ref BitStreamReader bsr) {}
+		protected override void Parse(ref BitStreamReader bsr) { }
 
 
 		public override void PrettyWrite(IPrettyWriter pw) {

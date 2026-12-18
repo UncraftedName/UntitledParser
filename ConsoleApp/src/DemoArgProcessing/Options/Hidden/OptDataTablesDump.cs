@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
@@ -15,7 +17,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptDataTablesDump : DemoOption<OptDataTablesDump.DataTableDumpMode> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--dump-datatables"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--dump-datatables" }.ToImmutableArray();
 
 
 		public enum DataTableDumpMode {
@@ -32,7 +34,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 			"mode",
 			Utils.ParseEnum<DataTableDumpMode>,
 			DataTableDumpMode.PacketAndTree,
-			true) {}
+			true) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, DataTableDumpMode mode, bool isDefault) {
@@ -91,7 +93,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, DataTableDumpMode mode, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, DataTableDumpMode mode, bool isDefault) { }
 	}
 
 	/// <summary>

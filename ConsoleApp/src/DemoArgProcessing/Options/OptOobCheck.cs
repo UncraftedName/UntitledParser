@@ -1,14 +1,3 @@
-﻿using ConsoleApp.GenericArgProcessing;
-using DemoParser.Parser;
-using DemoParser.Parser.Components;
-using DemoParser.Parser.Components.Abstract;
-using DemoParser.Parser.Components.Messages;
-using DemoParser.Parser.Components.Packets;
-using DemoParser.Parser.Components.Packets.StringTableEntryTypes;
-using DemoParser.Parser.EntityStuff;
-using DemoParser.Parser.GameState;
-using DemoParser.Utils;
-using DemoParser.Utils.BitStreams;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -19,11 +8,24 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
+using ConsoleApp.GenericArgProcessing;
+
+using DemoParser.Parser;
+using DemoParser.Parser.Components;
+using DemoParser.Parser.Components.Abstract;
+using DemoParser.Parser.Components.Messages;
+using DemoParser.Parser.Components.Packets;
+using DemoParser.Parser.Components.Packets.StringTableEntryTypes;
+using DemoParser.Parser.EntityStuff;
+using DemoParser.Parser.GameState;
+using DemoParser.Utils;
+using DemoParser.Utils.BitStreams;
+
 namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptOobCheck : DemoOption<DirectoryInfo> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--oob-check", "-O"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--oob-check", "-O" }.ToImmutableArray();
 
 		private static DirectoryInfo ModDirValidator(string s) {
 			try {
@@ -42,7 +44,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"Find ticks where the player camera was out of bounds. The given folder can be the game folder, mod folder, or any folder that has maps.",
 			"game_dir",
 			ModDirValidator,
-			new DirectoryInfo(AppContext.BaseDirectory)) {}
+			new DirectoryInfo(AppContext.BaseDirectory)) { }
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, DirectoryInfo d, bool isDefault) {
 			setupObj.ExecutableOptions++;
@@ -154,7 +156,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		// tracks player/portal state as we iterate through ticks in the demo
 		private ref struct WorldState {
 			private SourceMapCache mapCacheRef;
-			public string? LastMapPath {get; private set;} = null;
+			public string? LastMapPath { get; private set; } = null;
 			private SourceMap? curMap = null;
 			private SourceMap.ReadContext mapReadCtx = new();
 			private readonly string baseDir;
@@ -171,16 +173,16 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				public Vector3 ViewOffset = new(0);
 				public Vector3 Mins = new(0);
 				public Vector3 Maxs = new(0);
-				public EHandle PortalEnvHandle = new (DemoInfo.NullEHandle);
-				public PlayerState() {}
+				public EHandle PortalEnvHandle = new(DemoInfo.NullEHandle);
+				public PlayerState() { }
 			}
 
-			private struct PortalState{
+			private struct PortalState {
 				public Vector3 Origin = new(0);
 				public Vector3 Angles = new(0);
-				public EHandle Linked = new (DemoInfo.NullEHandle);
+				public EHandle Linked = new(DemoInfo.NullEHandle);
 				public bool Activated = false;
-				public PortalState() {}
+				public PortalState() { }
 			}
 
 			private PlayerState playerBaseline = new();
@@ -351,7 +353,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				curMap = mapCacheRef.TryGetMapObj(LastMapPath, out err);
 				if (err is not null)
 					return;
-				mapReadCtx = new (curMap!);
+				mapReadCtx = new(curMap!);
 			}
 
 			// return true on player state change
@@ -383,7 +385,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 							playerState.PortalEnvHandle = (EHandle)intProp.Value;
 							anyChange = true;
 							break;
-							
+
 					}
 				}
 				return anyChange;
@@ -431,24 +433,24 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 						switch (delta.ServerClass!.ClassName) {
 							case PLAYER_CLASS_NAME_PORTAL:
 							case PLAYER_CLASS_NAME_HL2: {
-									ref PlayerState ent = ref CollectionsMarshal.GetValueRefOrAddDefault(playerEnts, delta.EntIndex, out bool exists);
-									if (!exists || delta is EnterPvs) {
-										// if the entity doesn't exist during a delta, create it anyways
-										ent = playerBaseline;
-										anyChange = true;
-									}
-									anyChange |= UpdatePlayerEntityState(ref ent, delta.Props);
-									break;
+								ref PlayerState ent = ref CollectionsMarshal.GetValueRefOrAddDefault(playerEnts, delta.EntIndex, out bool exists);
+								if (!exists || delta is EnterPvs) {
+									// if the entity doesn't exist during a delta, create it anyways
+									ent = playerBaseline;
+									anyChange = true;
 								}
-							case PORTAL_CLASS_NAME: { 
-									ref PortalState ent = ref CollectionsMarshal.GetValueRefOrAddDefault(portalEnts, delta.EntIndex, out bool exists);
-									if (!exists || delta is EnterPvs) {
-										ent = portalBaseline;
-										anyChange = true;
-									}
-									anyChange |= UpdatePortalEntityState(ref ent, delta.Props);
-									break;
+								anyChange |= UpdatePlayerEntityState(ref ent, delta.Props);
+								break;
+							}
+							case PORTAL_CLASS_NAME: {
+								ref PortalState ent = ref CollectionsMarshal.GetValueRefOrAddDefault(portalEnts, delta.EntIndex, out bool exists);
+								if (!exists || delta is EnterPvs) {
+									ent = portalBaseline;
+									anyChange = true;
 								}
+								anyChange |= UpdatePortalEntityState(ref ent, delta.Props);
+								break;
+							}
 						}
 						break;
 					case LeavePvs leavePvs:
@@ -514,7 +516,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 					err = null;
 					return;
 				}
-				if (msg.TableUpdates?.TableUpdates is not {} updates) {
+				if (msg.TableUpdates?.TableUpdates is not { } updates) {
 					err = "SvcCreateStringTable message was not parsed correctly";
 					return;
 				}
@@ -591,7 +593,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 					err = null;
 					return CalcPortalViewResult.INF_SENS_TICK;
 				}
-				
+
 				// grab portals
 
 				ref PortalState portal = ref CollectionsMarshal.GetValueRefOrNullRef(portalEnts, player.PortalEnvHandle.EntIndex);
@@ -748,12 +750,12 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			}
 
 			private static readonly IDictionary<LumpType, ExpectedLumpInfo> LumpInfosSource2007 = new Dictionary<LumpType, ExpectedLumpInfo> {
-				[LumpType.Leafs] = new ExpectedLumpInfo{index=10, version=1, langType=typeof(DLeaf)},
-				[LumpType.Nodes] = new ExpectedLumpInfo{index=5, version=0, langType=typeof(DNode)},
-				[LumpType.Planes] = new ExpectedLumpInfo{index=1, version=0, langType=typeof(DPlane)},
-				[LumpType.LeafBrushes] = new ExpectedLumpInfo{index=17, version=0, langType=typeof(DLeafBrush)},
-				[LumpType.Brushes] = new ExpectedLumpInfo{index=18, version=0, langType=typeof(DBrush)},
-				[LumpType.BrushSides] = new ExpectedLumpInfo{index=19, version=0, langType=typeof(DBrushSide)},
+				[LumpType.Leafs] = new ExpectedLumpInfo { index = 10, version = 1, langType = typeof(DLeaf) },
+				[LumpType.Nodes] = new ExpectedLumpInfo { index = 5, version = 0, langType = typeof(DNode) },
+				[LumpType.Planes] = new ExpectedLumpInfo { index = 1, version = 0, langType = typeof(DPlane) },
+				[LumpType.LeafBrushes] = new ExpectedLumpInfo { index = 17, version = 0, langType = typeof(DLeafBrush) },
+				[LumpType.Brushes] = new ExpectedLumpInfo { index = 18, version = 0, langType = typeof(DBrush) },
+				[LumpType.BrushSides] = new ExpectedLumpInfo { index = 19, version = 0, langType = typeof(DBrushSide) },
 			};
 
 			private const uint BSP_HEADER_IDENT = ('P' << 24) + ('S' << 16) + ('B' << 8) + 'V';
@@ -807,7 +809,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				ReadOnlySpan<DLump> lumpHeaderSpan = BsrToSpan<DLump>(ref bsrLumps);
 				BitStreamReader[] lumpReaders = new BitStreamReader[(int)LumpType.COUNT];
 
-				for (int i = 0 ; i < (int)LumpType.COUNT; i++) {
+				for (int i = 0; i < (int)LumpType.COUNT; i++) {
 					ExpectedLumpInfo expectedLumpInfo = lumpInfoMap[(LumpType)i];
 					ref readonly DLump lumpHeader = ref lumpHeaderSpan[expectedLumpInfo.index];
 					if (lumpHeader.version != expectedLumpInfo.version) {
@@ -839,7 +841,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				public readonly ReadOnlySpan<DBrush> brushes = ReadOnlySpan<DBrush>.Empty;
 				public readonly ReadOnlySpan<DBrushSide> brushSides = ReadOnlySpan<DBrushSide>.Empty;
 
-				public ReadContext() {}
+				public ReadContext() { }
 
 				public ReadContext(SourceMap mapObj) {
 					leafs = BsrToSpan<DLeaf>(ref mapObj.lumpReaders[(int)LumpType.Leafs]);
@@ -932,7 +934,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 						err = null;
 						return mapPath;
 					}
-				} catch (Exception) {}
+				} catch (Exception) { }
 				err = $"failed to find map file '{mapName}' in '{baseDir}'";
 				return null;
 			}
@@ -962,7 +964,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 					SourceMap? mapObj = SourceMap.TryParse(mapPath, out err);
 					if (err is not null)
 						return null;
-					entries[^1] = new CacheEntry{path = mapPath, lastTouched = curMax + 1, mapObj = mapObj!};
+					entries[^1] = new CacheEntry { path = mapPath, lastTouched = curMax + 1, mapObj = mapObj! };
 				} else if (matchIdx != 0) {
 					CacheEntry entry = entries[matchIdx];
 					entry.lastTouched = curMax + 1;

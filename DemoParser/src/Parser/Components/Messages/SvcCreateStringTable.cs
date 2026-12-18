@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -17,7 +18,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public StringTableUpdates? TableUpdates;
 
 
-		public SvcCreateStringTable(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcCreateStringTable(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -66,6 +67,7 @@ namespace DemoParser.Parser.Components.Messages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum StringTableFlags : uint { // hl2sdk-portal2  public/networkstringtabledefs.h   line 60
 		None                   = 0,
@@ -74,4 +76,5 @@ namespace DemoParser.Parser.Components.Messages {
 
 		Fake                   = 1 << 30 // I created this SvcCreateStringTable object myself and it's fake
 	}
+#pragma warning restore format
 }

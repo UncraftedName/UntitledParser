@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public bool AwardSilently;
 
 
-		public MpTauntEarned(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public MpTauntEarned(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

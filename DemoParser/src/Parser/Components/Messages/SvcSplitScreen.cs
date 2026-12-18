@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public int PlayerIndex;
 
 
-		public SvcSplitScreen(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcSplitScreen(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

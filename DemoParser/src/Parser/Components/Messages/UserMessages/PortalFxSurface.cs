@@ -1,4 +1,5 @@
 using System.Numerics;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -16,7 +17,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public Vector3 Angles;
 
 
-		public PortalFxSurface(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public PortalFxSurface(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

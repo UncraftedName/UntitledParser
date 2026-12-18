@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Parser.GameState;
@@ -18,7 +19,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public StringTableUpdates TableUpdates;
 
 
-		public SvcUpdateStringTable(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcUpdateStringTable(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

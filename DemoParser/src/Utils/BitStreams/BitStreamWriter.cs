@@ -11,7 +11,7 @@ namespace DemoParser.Utils.BitStreams {
 
 		public static implicit operator byte[](BitStreamWriter bsw) => bsw.AsArray;
 
-		public int BitLength {get; private set;}
+		public int BitLength { get; private set; }
 		private List<byte> _data;
 		public byte[] AsArray => _data.ToArray();
 		private int IndexInByte => BitLength & 0x07;
@@ -27,7 +27,7 @@ namespace DemoParser.Utils.BitStreams {
 		}
 
 
-		public BitStreamWriter(bool isLittleEndian = true) : this(10, isLittleEndian) {}
+		public BitStreamWriter(bool isLittleEndian = true) : this(10, isLittleEndian) { }
 
 
 		public BitStreamWriter(byte[] data, bool isLittleEndian = true) : this(data.Length, isLittleEndian) {
@@ -72,7 +72,8 @@ namespace DemoParser.Utils.BitStreams {
 				if (IsByteAligned)
 					_data.Add(0);
 				byte lastByteToWrite = bytes[bitCount >> 3];
-				if ((bitCount & 0x07) <= 8 - IndexInByte) { // if remaining bits don't cross a byte boundary
+				if ((bitCount & 0x07) <= 8 - IndexInByte) {
+					// if remaining bits don't cross a byte boundary
 					// whatever this garbage is it could be improved
 					_data[^1] |= (byte)((lastByteToWrite << IndexInByte) & (0xff << IndexInByte) & (0xff >> (8 - (IndexInByte + (bitCount & 0x07)))));
 				} else {

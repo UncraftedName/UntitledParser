@@ -3,7 +3,9 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Packets;
@@ -12,7 +14,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 
 	public class OptDemToTas : DemoOption<string> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--demo-to-tas"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--demo-to-tas" }.ToImmutableArray();
 
 
 		private static string SaveNameValidator(string s) {
@@ -29,7 +31,7 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 			"save name",
 			SaveNameValidator,
 			null!,
-			true) {}
+			true) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, string arg, bool isDefault) {
@@ -93,6 +95,6 @@ namespace ConsoleApp.DemoArgProcessing.Options.Hidden {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) { }
 	}
 }

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -12,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public List<KeyValuePair<string, string>> KeyValues;
 
 
-		public VguiMenu(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public VguiMenu(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

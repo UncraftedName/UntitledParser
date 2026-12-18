@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages.Haptic {
 		public int Unk;
 
 
-		public SpHapWeaponEvent(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SpHapWeaponEvent(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

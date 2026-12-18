@@ -11,13 +11,13 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public bool PlayerModEnable;
 
 
-		public VoiceMask(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public VoiceMask(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
 			PlayerMasks = new PlayerMask[VoiceMaxPlayers];
 			for (int i = 0; i < VoiceMaxPlayers; i++)
-				PlayerMasks[i] = new PlayerMask {GameRulesMask = bsr.ReadSInt(), BanMask = bsr.ReadSInt()};
+				PlayerMasks[i] = new PlayerMask { GameRulesMask = bsr.ReadSInt(), BanMask = bsr.ReadSInt() };
 			PlayerModEnable = bsr.ReadByte() != 0;
 		}
 

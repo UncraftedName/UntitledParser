@@ -12,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public string[] Msgs;
 
 
-		public SayText2(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SayText2(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

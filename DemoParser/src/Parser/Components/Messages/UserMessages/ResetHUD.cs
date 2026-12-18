@@ -9,7 +9,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public byte Unknown;
 
 
-		public ResetHUD(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public ResetHUD(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

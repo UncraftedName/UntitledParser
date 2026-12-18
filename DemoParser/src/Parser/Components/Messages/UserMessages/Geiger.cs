@@ -8,7 +8,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 
 		public byte GeigerRange;
 
-		public Geiger(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public Geiger(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

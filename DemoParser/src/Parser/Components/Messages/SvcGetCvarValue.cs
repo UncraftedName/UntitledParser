@@ -10,7 +10,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public string CvarName;
 
 
-		public SvcGetCvarValue(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcGetCvarValue(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

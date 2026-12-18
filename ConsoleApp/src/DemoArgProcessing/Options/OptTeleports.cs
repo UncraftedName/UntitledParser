@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Utils;
@@ -11,7 +13,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptTeleports : DemoOption<OptTeleports.FilterFlags> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--teleports", "-T"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--teleports", "-T" }.ToImmutableArray();
 
 
 		[Flags]
@@ -29,7 +31,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"\nThe flags can be combined.",
 			"flags",
 			Utils.ParseEnum<FilterFlags>,
-			FilterFlags.VerboseInfo) {}
+			FilterFlags.VerboseInfo) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, FilterFlags flags, bool isDefault) {
@@ -73,6 +75,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, FilterFlags flags, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, FilterFlags flags, bool isDefault) { }
 	}
 }

@@ -8,7 +8,7 @@ namespace DemoParser.Parser.Components.Packets.CustomDataTypes {
 
 		public uint X, Y;
 
-		public RadialMouseMenuCallback(SourceDemo? demoRef) : base(demoRef) {}
+		public RadialMouseMenuCallback(SourceDemo? demoRef) : base(demoRef) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

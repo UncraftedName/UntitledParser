@@ -4,19 +4,22 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Messages.UserMessages;
 using DemoParser.Utils;
+
 using static System.Text.RegularExpressions.RegexOptions;
 
 namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptTime : DemoOption<OptTime.TimeFlags> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--time", "-t"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--time", "-t" }.ToImmutableArray();
 
 		private const int FmtIdt = -25;
 
@@ -39,8 +42,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			$"\nNote that flags can be combined, e.g. \"{TimeFlags.NoHeader | TimeFlags.TimeFirstTick}\" or \"3\".",
 			"flags",
 			Utils.ParseEnum<TimeFlags>,
-			default)
-		{
+			default) {
 			_sdt = null!; // 'AfterParse' will initialize this
 		}
 
@@ -97,8 +99,8 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				Console.Write("\n\n");
 			}
 			Utils.PushForegroundColor(ConsoleColor.Green);
-			Console.WriteLine($"{"Total measured time", FmtIdt}: {Utils.FormatTime(_sdt.TotalTime)}");
-			Console.WriteLine($"{"Total measured ticks", FmtIdt}: {_sdt.TotalTicks}");
+			Console.WriteLine($"{"Total measured time",FmtIdt}: {Utils.FormatTime(_sdt.TotalTime)}");
+			Console.WriteLine($"{"Total measured ticks",FmtIdt}: {_sdt.TotalTicks}");
 			if (_sdt.TotalTicks != _sdt.AdjustedTicks) {
 				Console.WriteLine($"{"Total adjusted time",FmtIdt}: {Utils.FormatTime(_sdt.AdjustedTime)}");
 				Console.WriteLine($"{"Total adjusted ticks",FmtIdt}: {_sdt.AdjustedTicks}");
@@ -111,6 +113,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			DemoHeader h = demo.Header;
 			if (writeDemoName)
 				tw.WriteLine($"{"File name ",FmtIdt}: {demo.FileName}");
+#pragma warning disable format
 			tw.Write(
 				$"{"Demo protocol ",      FmtIdt}: {h.DemoProtocol}"                   +
 				$"\n{"Network protocol ", FmtIdt}: {h.NetworkProtocol}"                +
@@ -122,6 +125,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 				$"\n{"Ticks ",            FmtIdt}: {h.TickCount}"                      +
 				$"\n{"Frames ",           FmtIdt}: {h.FrameCount}"                     +
 				$"\n{"SignOn Length ",    FmtIdt}: {h.SignOnLength}\n\n");
+#pragma warning restore format
 		}
 
 
@@ -267,12 +271,12 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			}
 		}
 
-		public int TotalTicks {get;private set;}
-		public double TotalTime {get;private set;}
-		public int AdjustedTicks {get;private set;}
-		public double AdjustedTime {get;private set;}
+		public int TotalTicks { get; private set; }
+		public double TotalTime { get; private set; }
+		public int AdjustedTicks { get; private set; }
+		public double AdjustedTime { get; private set; }
 		private readonly bool _timeFirstTick;
-		public Flags ValidFlags {get;private set;}
+		public Flags ValidFlags { get; private set; }
 		private readonly HashSet<string> _simpleDemoDifferences;
 		public IEnumerable<string> SimpleDemoDifferences => _simpleDemoDifferences;
 

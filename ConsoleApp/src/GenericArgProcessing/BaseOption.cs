@@ -8,27 +8,27 @@ namespace ConsoleApp.GenericArgProcessing {
 
 		private protected static Exception InvalidFuncEx => new ArgProcessProgrammerException("this function shouldn't be called");
 
-		public IImmutableList<string> Aliases {get;}
+		public IImmutableList<string> Aliases { get; }
 
-		public Arity Arity {get;}
+		public Arity Arity { get; }
 
-		public string Description {get;}
+		public string Description { get; }
 
 		// if this has an argument, what is it called and optionally what values can be used?
-		internal abstract string ArgDescription {get;}
+		internal abstract string ArgDescription { get; }
 
 		/// <summary>
 		/// When set, specifies that "--help" should not show this option.
 		/// </summary>
-		public bool Hidden {get;}
+		public bool Hidden { get; }
 
 		/// <summary>
 		/// Specifies whether or not to execute the 'AfterParse', 'Process', and 'PostProcess' methods.
 		/// </summary>
-		public bool Enabled {get;private set;}
+		public bool Enabled { get; private set; }
 
 		// saves the arg passed to enable, user implemented classes shouldn't have to use this
-		private protected virtual string? Arg {get;private set;}
+		private protected virtual string? Arg { get; private set; }
 
 
 		protected BaseOption(IImmutableList<string> aliases, Arity arity, string description, bool hidden) {
@@ -86,8 +86,8 @@ namespace ConsoleApp.GenericArgProcessing {
 	public abstract class BaseOptionNoArg<TSetup, TInfo> : BaseOption<TSetup, TInfo> where TInfo : IProcessObject {
 
 
-		protected BaseOptionNoArg(IImmutableList<string> aliases,string description, bool hidden = false)
-			: base(aliases, Arity.Zero, description, hidden) {}
+		protected BaseOptionNoArg(IImmutableList<string> aliases, string description, bool hidden = false)
+			: base(aliases, Arity.Zero, description, hidden) { }
 
 
 		internal sealed override bool CanUseAsArg(string arg, out string? failReason) => throw InvalidFuncEx;
@@ -126,9 +126,9 @@ namespace ConsoleApp.GenericArgProcessing {
 
 		private protected override string Arg => throw InvalidFuncEx;
 
-		public ArgumentParser ArgParser {get;}
+		public ArgumentParser ArgParser { get; }
 
-		public string ArgName {get;}
+		public string ArgName { get; }
 
 		private readonly TArg _defaultArg;
 
@@ -157,8 +157,7 @@ namespace ConsoleApp.GenericArgProcessing {
 			ArgumentParser argParser,
 			TArg defaultArg,
 			bool hidden = false)
-			: base(aliases, arity, description, hidden)
-		{
+			: base(aliases, arity, description, hidden) {
 			if (arity == Arity.Zero)
 				throw new ArgProcessProgrammerException($"Arity cannot be {Arity.Zero} for typed BaseOption.");
 			ArgParser = argParser;

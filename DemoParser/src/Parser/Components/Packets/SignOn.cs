@@ -10,6 +10,6 @@ namespace DemoParser.Parser.Components.Packets {
 	 */
 
 	public class SignOn : Packet {
-		public SignOn(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) {}
+		public SignOn(SourceDemo? demoRef, PacketFrame frameRef) : base(demoRef, frameRef) { }
 	}
 }

@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
@@ -32,7 +33,7 @@ namespace DemoParser.Parser.Components.Messages {
 
 		public int GameDirBitIndex; // used for game directory changing
 
-		public SvcServerInfo(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcServerInfo(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		// src_main/common/netmessages.cpp  SVC_ServerInfo::WriteToBuffer
@@ -61,8 +62,7 @@ namespace DemoParser.Parser.Components.Messages {
 			MapName = bsr.ReadNullTerminatedString();
 			SkyName = bsr.ReadNullTerminatedString();
 			HostName = bsr.ReadNullTerminatedString();
-			if (DemoInfo.Game.IsLeft4Dead() && DemoInfo.Game >= SourceGame.L4D2_2147)
-			{
+			if (DemoInfo.Game.IsLeft4Dead() && DemoInfo.Game >= SourceGame.L4D2_2147) {
 				MissionName = bsr.ReadNullTerminatedString();
 				MutationName = bsr.ReadNullTerminatedString();
 			}
@@ -72,8 +72,7 @@ namespace DemoParser.Parser.Components.Messages {
 			// there's a good change that the first SvcServerInfo parsed is parsed correctly
 			// prevent the interval from being overwritten by subsequent, incorrectly detected, SvcServerInfo messages
 			// TODO: check if changing tickrate mid game sends another SvcServerInfo
-			if (!DemoInfo.HasParsedTickInterval)
-			{
+			if (!DemoInfo.HasParsedTickInterval) {
 				DemoInfo.TickInterval = TickInterval;
 				DemoInfo.HasParsedTickInterval = true;
 			}
@@ -108,8 +107,7 @@ namespace DemoParser.Parser.Components.Messages {
 			pw.AppendLine($"map name: {MapName}");
 			pw.AppendLine($"skybox name: {SkyName}");
 			pw.Append($"host name: {HostName}");
-			if (MissionName != null && MutationName != null)
-			{
+			if (MissionName != null && MutationName != null) {
 				pw.AppendLine($"\nmission name: {MissionName}");
 				pw.Append($"mutation name: {MutationName}");
 			}

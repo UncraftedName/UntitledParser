@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -13,7 +14,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public List<(string name, object descriptor)>? EventDescriptors;
 
 
-		public SvcGameEvent(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcGameEvent(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -37,11 +38,11 @@ namespace DemoParser.Parser.Components.Messages {
 				foreach ((string Name, EventDescriptorType type) descriptor in EventDescription.Keys) {
 					object o = descriptor.type switch {
 						EventDescriptorType.String => bsr.ReadNullTerminatedString(),
-						EventDescriptorType.Float  => bsr.ReadFloat(),
-						EventDescriptorType.Int32  => bsr.ReadSInt(),
-						EventDescriptorType.Int16  => bsr.ReadSShort(),
-						EventDescriptorType.Int8   => bsr.ReadByte(),
-						EventDescriptorType.Bool   => bsr.ReadBool(),
+						EventDescriptorType.Float => bsr.ReadFloat(),
+						EventDescriptorType.Int32 => bsr.ReadSInt(),
+						EventDescriptorType.Int16 => bsr.ReadSShort(),
+						EventDescriptorType.Int8 => bsr.ReadByte(),
+						EventDescriptorType.Bool => bsr.ReadBool(),
 						EventDescriptorType.UInt64 => bsr.ReadULong(),
 						_ => throw new ArgumentOutOfRangeException(nameof(descriptor.type), $"unknown descriptor type: {descriptor.type}")
 					};

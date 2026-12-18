@@ -8,7 +8,7 @@ namespace DemoParser.Parser.Components.Messages {
 
 		public bool IsPaused;
 
-		public SvcSetPause(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public SvcSetPause(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {

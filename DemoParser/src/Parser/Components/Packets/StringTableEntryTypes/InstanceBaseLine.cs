@@ -1,11 +1,13 @@
 #nullable enable
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.EntityStuff;
 using DemoParser.Parser.GameState;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
+
 using static DemoParser.Parser.DemoParseResult;
 
 namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
@@ -20,8 +22,7 @@ namespace DemoParser.Parser.Components.Packets.StringTableEntryTypes {
 
 
 		public InstanceBaseline(SourceDemo? demoRef, string entryName, int? decompressedIndex = null)
-			: base(demoRef, decompressedIndex)
-		{
+			: base(demoRef, decompressedIndex) {
 			_entryName = entryName;
 		}
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Parser.Components.Messages;
@@ -103,8 +104,7 @@ namespace DemoParser.Utils {
 		public static IEnumerable<(ConsoleCmd cmd, MatchCollection matches)> CmdRegexMatches(
 			this SourceDemo demo,
 			string re,
-			RegexOptions options = RegexOptions.None)
-		{
+			RegexOptions options = RegexOptions.None) {
 			return demo.FilterForPacket<ConsoleCmd>()
 				.Select(consoleCmd => (consoleCmd, matches: Regex.Matches(consoleCmd, re, options)))
 				.Where(t => t.matches.Count != 0);

@@ -1,4 +1,5 @@
 using System;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -12,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public NetFileFlags FileFlags;
 
 
-		public NetFile(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetFile(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -30,10 +31,12 @@ namespace DemoParser.Parser.Components.Messages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum NetFileFlags : uint {
 		None          = 0,
 		FileRequested = 1,
 		Unknown       = 1 << 1
 	}
+#pragma warning restore format
 }

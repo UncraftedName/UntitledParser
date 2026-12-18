@@ -13,7 +13,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 		public HudMsgInfo? MsgInfo;
 
 
-		public HudMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public HudMsg(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -47,7 +47,7 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 			public string Message;
 
 
-			public HudMsgInfo(SourceDemo? demoRef) : base(demoRef) {}
+			public HudMsgInfo(SourceDemo? demoRef) : base(demoRef) { }
 
 
 			protected override void Parse(ref BitStreamReader bsr) {
@@ -95,9 +95,9 @@ namespace DemoParser.Parser.Components.Messages.UserMessages {
 	}
 
 
-	public enum HudMsgEffect: byte {
-		Fade 		= 0,
-		Flicker 	= 1,
-		WriteOut 	= 2
+	public enum HudMsgEffect : byte {
+		Fade = 0,
+		Flicker = 1,
+		WriteOut = 2
 	}
 }

@@ -6,7 +6,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Text;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Packets;
 using DemoParser.Utils;
@@ -18,7 +20,7 @@ namespace ConsoleApp.DemoArgProcessing {
 	/// </summary>
 	public abstract class DemoOption : BaseOptionNoArg<DemoParsingSetupInfo, DemoParsingInfo> {
 		protected DemoOption(IImmutableList<string> aliases, string description, bool hidden = false)
-			: base(aliases, description, hidden) {}
+			: base(aliases, description, hidden) { }
 	}
 
 
@@ -30,7 +32,7 @@ namespace ConsoleApp.DemoArgProcessing {
 	public abstract class DemoOption<TArg> : BaseOption<DemoParsingSetupInfo, DemoParsingInfo, TArg> {
 		protected DemoOption(IImmutableList<string> aliases, Arity arity, string description, string argName,
 			ArgumentParser argParser, TArg defaultArg, bool hidden = false)
-			: base(aliases, arity, description, argName, argParser, defaultArg, hidden) {}
+			: base(aliases, arity, description, argName, argParser, defaultArg, hidden) { }
 	}
 
 
@@ -40,13 +42,13 @@ namespace ConsoleApp.DemoArgProcessing {
 	public class DemoParsingSetupInfo {
 		// The number of options that perform a task. Pretty much every option should increment this. The output folder
 		// option is an example of an option that does not do anything on its own.
-		public int ExecutableOptions {get;set;}
-		public bool ShouldSaveAllDemos {get;set;}
-		public bool ShouldSearchForDemosRecursively {get;set;} // set by recursive option
-		public string FolderOutput {get;set;} = ".";           // set by folder output option
-		public bool EditsDemos {get;set;}                      // options that create new demos must set this flag
-		public bool OverWriteDemos {get;set;}                  // set by overwrite option
-		public bool OverwritePrompt {get;set;} = true;         // set by overwrite option
+		public int ExecutableOptions { get; set; }
+		public bool ShouldSaveAllDemos { get; set; }
+		public bool ShouldSearchForDemosRecursively { get; set; } // set by recursive option
+		public string FolderOutput { get; set; } = ".";           // set by folder output option
+		public bool EditsDemos { get; set; }                      // options that create new demos must set this flag
+		public bool OverWriteDemos { get; set; }                  // set by overwrite option
+		public bool OverwritePrompt { get; set; } = true;         // set by overwrite option
 	}
 
 
@@ -57,11 +59,11 @@ namespace ConsoleApp.DemoArgProcessing {
 	 */
 	public class DemoParsingInfo : IProcessObject, IDisposable {
 
-		public DemoParsingSetupInfo SetupInfo {get;}
+		public DemoParsingSetupInfo SetupInfo { get; }
 		// this allows us to chain multiple overwrites
 		public SourceDemo CurrentDemo => _curOptionOverwriting ? _overwriteProgress : _demos[^1];
-		public bool FailedLastParse {get;private set;}
-		public int NumDemos {get;}
+		public bool FailedLastParse { get; private set; }
+		public int NumDemos { get; }
 
 		private readonly List<SourceDemo> _demos;
 		private readonly IParallelDemoParser _pdp;
@@ -73,7 +75,7 @@ namespace ConsoleApp.DemoArgProcessing {
 		private int _overwriteCount; // how many times have we overwritten this demo?
 		private FileInfo _fileInfo = null!; // full path to current demo
 		private bool _curOptionOverwriting;
-		public bool CancelOverwrite {get;set;} // any option that overwrites and fails (exception, etc.) should set this
+		public bool CancelOverwrite { get; set; } // any option that overwrites and fails (exception, etc.) should set this
 
 
 		public DemoParsingInfo(DemoParsingSetupInfo setupInfo, IImmutableList<(FileInfo demoPath, string displayPath)> paths) {

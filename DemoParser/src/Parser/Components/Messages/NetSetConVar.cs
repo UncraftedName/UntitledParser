@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+
 using DemoParser.Parser.Components.Abstract;
 using DemoParser.Utils;
 using DemoParser.Utils.BitStreams;
@@ -11,7 +12,7 @@ namespace DemoParser.Parser.Components.Messages {
 		public List<(string, string)> ConVars;
 
 
-		public NetSetConVar(SourceDemo? demoRef, byte value) : base(demoRef, value) {}
+		public NetSetConVar(SourceDemo? demoRef, byte value) : base(demoRef, value) { }
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
@@ -33,6 +34,7 @@ namespace DemoParser.Parser.Components.Messages {
 	}
 
 
+#pragma warning disable format
 	[Flags]
 	public enum CVarFlags { // src_main/public/tier1/iconvar.h
 		None                = 0,
@@ -59,4 +61,5 @@ namespace DemoParser.Parser.Components.Messages {
 		ServerCannotQuery   = 1 << 29, // If this is set, then the server is not allowed to query this cvar's value (via IServerPluginHelpers::StartQueryCvarValue).
 		ClientCmdCanExecute = 1 << 30  // IVEngineClient::ClientCmd is allowed to execute this command. Note: IVEngineClient::ClientCmd_Unrestricted can run any client command.
 	}
+#pragma warning restore format
 }

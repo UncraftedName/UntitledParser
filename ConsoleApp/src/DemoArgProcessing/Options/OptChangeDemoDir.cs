@@ -3,7 +3,9 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Text;
+
 using ConsoleApp.GenericArgProcessing;
+
 using DemoParser.Parser;
 using DemoParser.Parser.Components.Messages;
 using DemoParser.Parser.Components.Packets;
@@ -14,7 +16,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 
 	public class OptChangeDemoDir : DemoOption<string> {
 
-		public static readonly ImmutableArray<string> DefaultAliases = new[] {"--change-demo-dir", "-C"}.ToImmutableArray();
+		public static readonly ImmutableArray<string> DefaultAliases = new[] { "--change-demo-dir", "-C" }.ToImmutableArray();
 
 
 		private static string ParseString(string s) {
@@ -30,7 +32,7 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 			"Create a new demo with the specified mod directory",
 			"new_dir_name",
 			ParseString,
-			null!) {}
+			null!) { }
 
 
 		protected override void AfterParse(DemoParsingSetupInfo setupObj, string arg, bool isDefault) {
@@ -101,6 +103,6 @@ namespace ConsoleApp.DemoArgProcessing.Options {
 		}
 
 
-		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) {}
+		protected override void PostProcess(DemoParsingInfo infoObj, string arg, bool isDefault) { }
 	}
 }
