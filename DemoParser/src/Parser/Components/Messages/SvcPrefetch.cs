@@ -15,7 +15,17 @@ namespace DemoParser.Parser.Components.Messages {
 
 
 		protected override void Parse(ref BitStreamReader bsr) {
-			var soundIndexBits = DemoInfo.Game.IsLeft4Dead2() ? DemoInfo.Game >= SourceGame.L4D2_2091 ? 15 : 14 : 13;
+			int soundIndexBits;
+			if (DemoInfo.Game.IsLeft4Dead2()) {
+				if (DemoInfo.Game >= SourceGame.L4D2_2091)
+					soundIndexBits = 15;
+				else
+					soundIndexBits = 14;
+			} else if (DemoInfo.Game.IsPortal1() && DemoInfo.Game >= SourceGame.PORTAL_1_1910503) {
+				soundIndexBits = 14;
+			} else {
+				soundIndexBits = 13;
+			}
 			SoundIndex = (int)bsr.ReadUInt(soundIndexBits);
 
 			var mgr = GameState.StringTablesManager;

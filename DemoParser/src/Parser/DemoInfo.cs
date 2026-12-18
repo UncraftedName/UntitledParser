@@ -96,7 +96,7 @@ namespace DemoParser.Parser {
 			if (Game.IsPortal1() || Game.IsHL2() || (Game == UNKNOWN && h.DemoProtocol == 3)) {
 				TickInterval = 0.015;
 				MaxSplitscreenPlayers = 1;
-				if (h.NetworkProtocol <= 15 && Game != HL2_OE)
+				if (Game != HL2_OE || Game.IsPortal1())
 					demo.DemoParseResult |= DemoParseResult.EntParsingEnabled;
 				PacketTypes = h.NetworkProtocol <= 14 ? DemoPacket.Portal3420Table : DemoPacket.Portal15135Table;
 				if (h.NetworkProtocol <= 7)
