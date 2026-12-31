@@ -185,9 +185,13 @@ namespace DemoParser.Utils.BitStreams {
 
 
 		public int DecodeInt(SendTableProp propInfo) {
-			return propInfo.DemoRef.DemoInfo.PropFlagChecker.HasFlag(propInfo.Flags, PropFlag.Unsigned)
-				? (int)(uint)ReadULong((int)propInfo.NumBits!.Value)
-				: ReadSInt((int)propInfo.NumBits!.Value);
+			var flagChecker = propInfo.DemoRef.DemoInfo.PropFlagChecker;
+			if (flagChecker.HasFlag(propInfo.Flags, PropFlag.Normal))
+				return (int)ReadVarUInt32();
+			else if (flagChecker.HasFlag(propInfo.Flags, PropFlag.Unsigned))
+				return (int)(uint)ReadULong((int)propInfo.NumBits!.Value);
+			else
+				return ReadSInt((int)propInfo.NumBits!.Value);
 		}
 
 
